@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2f3f1"><title>Метраж — расчёт обработки металла</title>
+<style>
+:root{--ink:#17243c;--muted:#6d7788;--paper:#f2f3f1;--line:#e5e8ec;--navy:#182744;--lime:#dcf36a;--blue:#254a9b;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink)}button,input,select{font:inherit}.page{max-width:1120px;margin:auto;padding:24px 26px 50px}
+header{display:flex;justify-content:space-between;align-items:center}.brand{display:flex;align-items:center;gap:10px;font-weight:750}.mark{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;color:var(--lime);background:var(--navy);font-size:19px}.local{font-size:11px;color:#657184}
+.hero{padding:48px 0 28px}.eyebrow{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.hero h1{margin:12px 0;font-size:clamp(38px,6vw,60px);letter-spacing:-.06em;line-height:1}.hero p{max-width:690px;margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.grid{display:grid;grid-template-columns:1fr .88fr;gap:16px}.card{background:white;border:1px solid rgba(23,36,60,.05);border-radius:18px;padding:24px}.step{font-size:10px;letter-spacing:.11em;color:#8290a2;font-weight:800}.card h2{margin:7px 0 20px;font-size:19px;letter-spacing:-.03em}
+.field{display:grid;gap:7px;margin:16px 0}.field label{font-size:12px;font-weight:650;color:#546074}select,input[type=number],input[type=text]{width:100%;min-height:44px;border:1px solid #dfe3e9;border-radius:10px;background:#fff;color:var(--ink);padding:0 12px;outline:none}select:focus,input:focus{border-color:#718fde;box-shadow:0 0 0 3px #718fde24}.unit-wrap{position:relative}.unit-wrap input{padding-right:60px}.unit{position:absolute;right:13px;top:14px;color:#8791a0;font-size:11px;pointer-events:none}.hint{font-size:10px;line-height:1.5;color:#8791a0}
+.tier-box{margin-top:19px;padding:13px 14px;border-radius:11px;background:#f6f7f8}.tier-box span{display:block}.tier-box .cap{font-size:10px;color:#778294}.tier-box strong{display:block;margin:5px 0;font-size:12px}.tier-box small{font-size:10px;color:#8791a0}
+.result{position:relative;overflow:hidden;border-radius:18px;background:var(--navy);color:white;padding:25px}.result .step{color:#9aabc7}.result h2{font-size:18px;margin:7px 0 5px}.desc{margin:0 0 25px;color:#aeb9cc;font-size:11px}.amount-label{font-size:10px;color:#aeb9cc}.total{margin:7px 0;color:var(--lime);font-size:48px;font-weight:730;letter-spacing:-.06em;line-height:1}.total small{font-size:18px}.equation{min-height:34px;margin:9px 0 12px;color:#aeb9cc;font-size:10px;line-height:1.5}.rows{border-top:1px solid #ffffff24}.r{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #ffffff1c;font-size:11px}.r span:first-child{color:#bdc7d6}.r span:last-child{text-align:right;font-weight:700}.r small{display:block;margin-top:4px;color:#8f9eb7;font-size:9px;font-weight:400}.missing{font-size:10px;line-height:1.5;color:#d8e2f6;margin:12px 0 0}
+.upload{margin-top:16px}.upload h2{margin-bottom:6px}.upload p{font-size:11px;line-height:1.5;color:var(--muted)}.pick{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px;border:1px dashed #c7d0dc;border-radius:12px;background:#fafbfc}.pick p{margin:0;font-size:10px}.btn{border:0;border-radius:9px;background:var(--navy);color:white;padding:11px 15px;font-size:11px;font-weight:700;cursor:pointer}.btn:hover{background:#2b4268}.btn.light{background:#eef2f8;color:#30425f}.btn.light:hover{background:#e2e9f3}.fileinput{position:absolute;width:1px;height:1px;opacity:0}
+.file-list{display:grid;gap:8px;margin-top:10px}.empty,.status{font-size:10px;color:#8791a0;padding:8px 1px}.status{color:#617c40;min-height:14px}.file{display:grid;grid-template-columns:minmax(140px,1fr) auto 90px auto;align-items:center;gap:10px;padding:11px;border:1px solid #edf0f3;border-radius:10px}.fname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:650}.fdetail{display:block;margin-top:4px;color:#8791a0;font-size:9px;font-weight:400}.qtylabel{font-size:9px;color:#7d8797}.qty{min-height:34px!important;padding:0 8px!important;font-size:11px}.remove{border:0;background:transparent;color:#798496;cursor:pointer;font-size:10px}
+.note{display:flex;gap:9px;margin-top:15px;padding:13px;border:1px solid #e8e1ca;border-radius:11px;background:#fffdf6;color:#646c78;font-size:10px;line-height:1.6}.note strong{color:#313c4d}.info{font-weight:800;color:#9a8435}
+details{margin-top:16px;border:1px solid rgba(23,36,60,.05);border-radius:18px;background:white}summary{list-style:none;cursor:pointer;padding:20px 23px;display:flex;justify-content:space-between;align-items:center}summary::-webkit-details-marker{display:none}.sumtitle strong{font-size:13px}.sumtitle small{display:block;margin-top:4px;color:var(--muted);font-size:10px}.plus{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#f0f3f8;color:#4e5f7e}.settings{padding:0 23px 22px}.settings p{font-size:10px;line-height:1.55;color:var(--muted)}.warning{padding:11px 12px;border-radius:9px;background:#fff7e7;color:#765d29!important}.tablewrap{overflow:auto}table{width:100%;min-width:750px;border-collapse:collapse}th{text-align:left;padding:0 6px 9px;color:#8590a0;font-size:9px}td{border-top:1px solid #edf0f3;padding:7px 6px;font-size:10px}th:first-child,td:first-child{padding-left:0}td:first-child{font-weight:700;white-space:nowrap}.rate{min-width:83px!important;min-height:34px!important;padding:0 7px!important;border-radius:7px!important;font-size:10px!important}.add{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end;margin-top:18px;padding-top:16px;border-top:1px solid #edf0f3}.add .field{margin:0}.add label{font-size:9px;color:#737f91}.settings-status{min-height:14px;color:#63823f}
+footer{display:flex;justify-content:space-between;gap:12px;margin-top:24px;color:#8a93a0;font-size:9px}
+@media(max-width:740px){.page{padding:17px 15px 32px}.hero{padding:38px 0 23px}.grid{grid-template-columns:1fr}.card,.result{padding:20px}.file{grid-template-columns:1fr auto}.fname{grid-column:1}.qtylabel{grid-column:1}.qty{grid-column:2;grid-row:2}.remove{grid-column:2;grid-row:1}.add{grid-template-columns:1fr 1fr}.add .btn{grid-column:1/-1}footer{flex-direction:column}.local{font-size:0}.local:before{content:"";display:inline-block;width:8px;height:8px;border-radius:9px;background:#76a547}}
+@media(max-width:420px){h1{font-size:40px}.add{grid-template-columns:1fr}.add .btn{grid-column:auto}}
+</style>
+</head>
+<body><main class="page">
+<header><div class="brand"><span class="mark">М</span><span>метраж</span></div><span class="local">DXF читаются прямо в браузере</span></header>
+<section class="hero"><span class="eyebrow">Обработка металла</span><h1>Из чертежа<br>в ориентир по цене.</h1><p>Загрузите DXF, укажите количество, материал и толщину. Калькулятор измерит контуры и применит тариф по общему метражу заказа.</p></section>
+<section class="grid" aria-label="Расчёт стоимости">
+<div class="card"><span class="step">01 / ПАРАМЕТРЫ ЗАКАЗА</span><h2>Материал и метраж</h2>
+<div class="field"><label for="metalSelect">Металл</label><select id="metalSelect"></select></div>
+<div class="field"><label for="thicknessSelect">Толщина</label><select id="thicknessSelect"></select><span class="hint">Список толщин зависит от выбранного металла.</span></div>
+<div class="field"><label for="manual">Длина вручную / сверх DXF</label><div class="unit-wrap"><input id="manual" type="number" min="0" step="0.001" value="0"><span class="unit">метров</span></div><span class="hint">Если чертёж не загружаете — введите общую длину. Если DXF загружен — только дополнительную. Например, 4 м 432 мм = 4,432 м.</span></div>
+<div class="tier-box"><span class="cap">Общий контур с учётом количества деталей</span><strong id="lengthSummary">Добавьте DXF или введите длину</strong><small id="tierLabel">Тарифный диапазон появится после ввода метража.</small></div>
+</div>
+<aside class="result" aria-live="polite"><span class="step">02 / РАСЧЁТ</span><h2>Предварительная смета</h2><p class="desc" id="desc">Алюминий · 1 мм</p><span class="amount-label">Итого ориентировочно</span><div class="total" id="total">— <small>₽</small></div><div class="equation" id="equation">Добавьте длину реза</div><div class="rows"><div class="r"><span>Обработка<small id="workEq">—</small></span><span id="workCost">—</span></div><div class="r"><span>Вырезка<small id="cutEq">—</small></span><span id="cutCost">—</span></div><div class="r"><span>Тарифный диапазон</span><span id="tier">—</span></div></div><p class="missing" id="missing" hidden></p></aside>
+</section>
+<section class="card upload"><span class="step">03 / ДЛИНА РЕЗА</span><h2>Добавьте чертежи</h2><p>На присланных DXF контуры состоят из линий, дуг и окружностей. Эти элементы считаются напрямую. Если другой файл содержит неподдерживаемую геометрию, сайт сообщит об этом.</p>
+<div class="pick"><input class="fileinput" id="files" type="file" accept=".dxf,application/dxf" multiple><button class="btn light" id="choose" type="button">Выбрать DXF-файлы</button><p>Файлы обрабатываются локально и не отправляются на сервер. Для автоматического масштаба в чертеже должны быть заданы единицы.</p></div>
+<div class="file-list" id="fileList"><div class="empty">Пока нет загруженных чертежей.</div></div><div class="status" id="fileStatus" role="status"></div></section>
+<div class="note"><span class="info">i</span><span><strong>Предположение для формулы:</strong> все ставки считаются за 1 погонный метр, включая вырезку. Тарифный диапазон выбирается по общему метражу заказа с округлением вверх до целого метра; стоимость считается по точной длине контура. В таблице единица «₽/м» явно не указана — проверьте это перед использованием сметы.</span></div>
+<details id="settings"><summary><span class="sumtitle"><strong>Тарифы и материалы</strong><small id="subtitle">Алюминий · 1 мм</small></span><span class="plus">＋</span></summary><div class="settings">
+<p>Выберите сочетание выше, чтобы посмотреть или изменить ставки. Значения сохраняются только в этом браузере.</p>
+<p class="warning" id="alWarning"><strong>Единицы тарифов.</strong> В таблице указаны рубли и диапазоны метража, но не написано «за метр». Калькулятор трактует тарифы обработки и резки как ₽/м контура. Подтвердите эту единицу у заказчика перед использованием сметы.</p>
+<div class="tablewrap"><table><thead><tr><th>Толщина</th><th>До 100 м<br>₽/м</th><th>101–500 м<br>₽/м</th><th>501–3 000 м<br>₽/м</th><th>Свыше 3 000 м<br>₽/м</th><th>Вырезка<br>₽/м</th></tr></thead><tbody id="rates"></tbody></table></div>
+<form class="add" id="addForm"><div class="field"><label for="metalName">Добавить материал</label><input id="metalName" type="text" placeholder="Например, нержавеющая сталь" maxlength="48" required></div><div class="field"><label for="thickness">Толщина, мм</label><input id="thickness" type="number" min="0.1" step="0.1" placeholder="1" required></div><button class="btn" type="submit">Добавить строку</button></form><div class="settings-status" id="settingsStatus" role="status"></div>
+</div></details>
+<footer><span>Расчёт ориентировочный; финальную цену подтверждает специалист.</span><span>Метраж · калькулятор обработки металла</span></footer>
+</main>
+<script>
+(function(){
+"use strict";
+var key="metrazh-rates-v4",labels=["до 100 м","101–500 м","501–3 000 м","свыше 3 000 м"];
+var rawTables=[
+{metal:"Конструкционная сталь",rows:[
+[0.5,42,29,23,0.5,19],[0.8,43,29,23,0.5,19],[1,43,29,23,0.5,20],[1.5,45,29,27,0.5,21],[2,47,36,29,0.5,23],[2.5,52,41,31,0.5,27],[3,80,67,52,1,33],[4,92,75,65,2,40],[5,110,86,75,2,44],[6,138,99,88,2,52],[8,190,127,111,3,80],[10,247,207,153,5,106],[12,293,230,184,6,138],[14,397,305,259,8,207],[16,523,374,339,10,276],[20,730,512,443,15,368],[22,950,660,547,20,460]]},
+{metal:"Нержавеющая сталь",rows:[
+[0.5,52,48,40,1,30],[0.8,53,49,41,1,32],[1,57,51,42,1,33],[1.5,61,55,44,1,40],[2,83,75,60,1,53],[3,132,108,67,2,65],[4,182,146,101,2,85],[5,270,224,187,4,105],[6,319,288,247,4,153],[8,420,385,339,5,245],[10,570,539,466,7,362],[12,720,685,593,9,479]]},
+{metal:"Алюминий / дюралюминий",rows:[
+[1,46,41,32,1,26],[1.5,50,45,35,1,30],[2,54,51,40,1,32],[3,123,115,81,2,64],[4,207,183,144,2,83],[5,322,223,224,4,102],[6,414,339,305,4,148],[8,638,535,477,7,242],[10,770,693,633,10,385],[12,900,851,789,12,528]]},
+{metal:"Латунь",rows:[
+[0.5,53,51,44,1,29],[0.8,55,51,44,1,32],[1,59,53,46,1,38],[1.5,81,76,74,1,61],[2,104,99,90,1,76],[3,115,108,102,2,91],[4,136,124,115,2,112],[5,173,150,141,5,139],[6,210,184,169,5,153]]},
+{metal:"Медь",rows:[
+[0.5,55,51,46,1,32],[0.8,55,51,46,1,32],[1,86,63,52,1,40],[1.5,115,98,81,1,69],[2,167,132,109,1,92],[3,247,196,161,2,132],[4,426,345,288,2,242],[5,690,575,460,7,345]]},
+{metal:"Титан",rows:[
+[0.5,51,46,43,1,29],[0.8,52,51,48,1,30],[1,61,55,49,1,35],[1.5,75,63,53,1,40],[2,92,81,69,1,52],[3,132,109,92,2,63],[4,201,173,113,2,81],[5,270,224,196,7,109]]},
+{metal:"Бронза",rows:[
+[0.5,54,49,45,1,31],[0.8,54,49,45,1,31],[1,81,58,46,1,35],[1.5,109,92,75,1,63],[2,161,127,104,1,86],[3,242,190,155,2,132],[4,420,339,282,2,236],[5,638,569,454,7,339]]},
+{metal:"Оцинкованная сталь",rows:[
+[0.5,43,29,23,0.5,19],[0.8,44,29,24,0.5,19],[1,44,30,24,0.5,21],[1.5,46,30,28,0.5,22],[2,48,37,30,0.5,24],[2.5,53,41,32,1,28],[3,81,69,53,1,36]]}
+];
+var seed=[];rawTables.forEach(function(t,ti){t.rows.forEach(function(r,ri){seed.push({id:"m"+ti+"-"+ri,metal:t.metal,thickness:r[0],rates:[r[1],r[2],r[3],r[5]],cut:r[4]});});});
+var data={combos:seed},parts=[];
+function mergeOld(saved){if(!saved||!Array.isArray(saved.combos))return;saved.combos.forEach(function(old){var baseName=String(old.metal||"").split("/")[0].trim().toLowerCase();var found=seed.find(function(c){return c.metal.split("/")[0].trim().toLowerCase()===baseName&&Number(c.thickness)===Number(old.thickness);});if(found){if(Array.isArray(old.rates))old.rates.forEach(function(v,i){if(typeof v==="number"&&Number.isFinite(v))found.rates[i]=v;});if(typeof old.cut==="number"&&Number.isFinite(old.cut))found.cut=old.cut;}else if(old.metal&&old.metal.indexOf("Материал не указан")!==0)seed.push(old);});}
+try{mergeOld(JSON.parse(localStorage.getItem("metrazh-rates-v3")));}catch(e){}
+try{var saved=JSON.parse(localStorage.getItem(key));if(saved&&Array.isArray(saved.combos)&&saved.combos.length)data=saved;}catch(e){}
+var $=function(id){return document.getElementById(id);},metalSelect=$("metalSelect"),thicknessSelect=$("thicknessSelect"),manual=$("manual");
+function fmt(n,d){return new Intl.NumberFormat("ru-RU",{maximumFractionDigits:d==null?3:d}).format(n);}
+function rub(n){return new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2}).format(n)+" ₽";}
+function active(){return data.combos.find(function(x){return x.metal===metalSelect.value&&String(x.thickness)===thicknessSelect.value;})||data.combos[0];}
+function save(){try{localStorage.setItem(key,JSON.stringify(data));$("settingsStatus").textContent="Тариф сохранён в этом браузере.";}catch(e){$("settingsStatus").textContent="Браузер не разрешил сохранить тариф.";} }
+function renderThicknesses(preferred){
+var metal=metalSelect.value,items=data.combos.filter(function(c){return c.metal===metal;}).sort(function(a,b){return Number(a.thickness)-Number(b.thickness);});
+thicknessSelect.innerHTML="";
+items.forEach(function(c){var o=document.createElement("option");o.value=String(c.thickness);o.textContent=fmt(c.thickness,2)+" мм";thicknessSelect.appendChild(o);});
+if(items.some(function(c){return String(c.thickness)===String(preferred);}))thicknessSelect.value=String(preferred);
+}
+function renderCombos(preferredMetal,preferredThickness){
+var oldMetal=metalSelect.value,oldThickness=thicknessSelect.value,metals=Array.from(new Set(data.combos.map(function(c){return c.metal;})));
+metalSelect.innerHTML="";
+metals.forEach(function(m){var o=document.createElement("option");o.value=m;o.textContent=m;metalSelect.appendChild(o);});
+var defaultAl=metals.find(function(m){return m.indexOf("Алюминий")===0;});var selectedMetal=metals.indexOf(preferredMetal)>=0?preferredMetal:(metals.indexOf(oldMetal)>=0?oldMetal:(defaultAl||metals[0]));
+metalSelect.value=selectedMetal;
+renderThicknesses(preferredThickness===undefined?oldThickness:preferredThickness);
+renderRates();calc();
+}
+function rateInput(value,field,index,label){
+var el=document.createElement("input");el.type="number";el.min="0";el.step=".01";el.className="rate";el.placeholder="не задано";el.value=value==null?"":String(value);el.dataset.field=field;el.dataset.index=index;el.setAttribute("aria-label",label);return el;
+}
+function renderRates(){
+var c=active();if(!c)return;var tr=document.createElement("tr"),td=document.createElement("td");$("rates").innerHTML="";td.textContent=fmt(c.thickness,2)+" мм";tr.appendChild(td);
+for(var i=0;i<4;i++){td=document.createElement("td");td.appendChild(rateInput(c.rates[i],"work",i,labels[i]+", обработка, рублей за метр"));tr.appendChild(td);}
+td=document.createElement("td");td.appendChild(rateInput(c.cut,"cut",0,"Вырезка, рублей за метр"));tr.appendChild(td);$("rates").appendChild(tr);
+$("subtitle").textContent=c.metal+" · "+fmt(c.thickness,2)+" мм";$("alWarning").hidden=false;
+}
+function orderLength(){var m=Number(manual.value);return (Number.isFinite(m)&&m>0?m:0)+parts.reduce(function(s,p){return s+p.mm/1000*p.qty;},0);}
+function calc(){
+var c=active();if(!c)return;var len=orderLength();$("desc").textContent=c.metal+" · "+fmt(c.thickness,2)+" мм";
+if(len<=0){$("lengthSummary").textContent="Добавьте DXF или введите длину";$("tierLabel").textContent="Тарифный диапазон появится после ввода метража.";$("total").innerHTML="— <small>₽</small>";$("equation").textContent="Добавьте длину реза";$("workCost").textContent="—";$("cutCost").textContent="—";$("workEq").textContent="—";$("cutEq").textContent="—";$("tier").textContent="—";$("missing").hidden=true;return;}
+var whole=Math.ceil(len-1e-9),i=whole<=100?0:whole<=500?1:whole<=3000?2:3,w=c.rates[i],k=c.cut,wm=typeof w==="number"&&Number.isFinite(w)&&w>=0,km=typeof k==="number"&&Number.isFinite(k)&&k>=0,meters=fmt(len,3)+" м";
+$("lengthSummary").textContent=meters;$("tierLabel").textContent="Для выбора диапазона учтено "+fmt(whole,0)+" м (округление вверх).";$("tier").textContent=labels[i];
+$("workCost").textContent=wm?rub(len*w):"—";$("cutCost").textContent=km?rub(len*k):"—";$("workEq").textContent=wm?rub(w)+"/м × "+meters:"ставка не задана";$("cutEq").textContent=km?rub(k)+"/м × "+meters:"ставка не задана";
+if(wm&&km){$("total").innerHTML=fmt(len*(w+k),2)+" <small>₽</small>";$("equation").textContent=meters+" × ("+rub(w)+"/м + "+rub(k)+"/м)";$("missing").hidden=true;}
+else{$("total").innerHTML="— <small>₽</small>";$("equation").textContent="Для суммы нужны обе ставки";var miss=[];if(!wm)miss.push("обработки («"+labels[i]+"»)");if(!km)miss.push("вырезки");$("missing").textContent="Не задан тариф "+miss.join(" и ")+". Заполните его в таблице ниже.";$("missing").hidden=false;}
+}
+function parseDxf(text){
+if(text.indexOf("AutoCAD Binary DXF")===0)throw Error("бинарный DXF не поддерживается; нужен текстовый DXF");
+var lines=text.replace(/^\uFEFF/,"").split(/\r?\n/),p=[];
+for(var i=0;i+1<lines.length;i+=2){var code=Number(lines[i].trim());if(Number.isFinite(code))p.push({c:code,v:lines[i+1].trim()});}
+var sec="",unit=null,recs=[];
+for(i=0;i<p.length;i++){
+var a=p[i];if(a.c===0&&a.v==="SECTION"){sec=p[i+1]?p[i+1].v:"";i++;continue;}if(a.c===0&&a.v==="ENDSEC"){sec="";continue;}
+if(sec==="HEADER"&&a.c===9&&a.v==="$INSUNITS"&&p[i+1])unit=Number(p[i+1].v);
+if(sec==="ENTITIES"&&a.c===0){var f=[],j=i+1;while(j<p.length&&p[j].c!==0){f.push(p[j]);j++;}recs.push({t:a.v,f:f});i=j-1;}
+}
+var factor={1:25.4,2:304.8,3:1609344,4:1,5:10,6:1000,7:1000000,10:914.4}[unit];
+if(!factor)throw Error("в файле не указаны поддерживаемые единицы измерения");
+function val(r,code){var x=r.f.find(function(q){return q.c===code;});return x?Number(x.v):NaN;}
+var total=0,count={LINE:0,ARC:0,CIRCLE:0},unknown=[];
+recs.forEach(function(r){
+if(r.t==="LINE"){var x1=val(r,10),y1=val(r,20),x2=val(r,11),y2=val(r,21);if([x1,y1,x2,y2].every(Number.isFinite)){total+=Math.hypot(x2-x1,y2-y1);count.LINE++;}}
+else if(r.t==="ARC"){var rad=val(r,40),a=val(r,50),b=val(r,51);if([rad,a,b].every(Number.isFinite)){var sweep=(b-a)%360;if(sweep<0)sweep+=360;total+=rad*sweep*Math.PI/180;count.ARC++;}}
+else if(r.t==="CIRCLE"){var radius=val(r,40);if(Number.isFinite(radius)){total+=2*Math.PI*radius;count.CIRCLE++;}}
+else if(!["POINT","TEXT","MTEXT","DIMENSION","HATCH","SOLID","3DFACE","VIEWPORT","ATTDEF","ATTRIB"].includes(r.t)&&!unknown.includes(r.t))unknown.push(r.t);
+});
+if(total<=0)throw Error("не найдены поддерживаемые линии, дуги или окружности");
+return{mm:total*factor,unit:unit===4?"мм":unit===5?"см":unit===6?"м":"единицы DXF",unknown:unknown,count:count};
+}
+function renderFiles(){
+var list=$("fileList");list.innerHTML="";
+if(!parts.length){var empty=document.createElement("div");empty.className="empty";empty.textContent="Пока нет загруженных чертежей.";list.appendChild(empty);calc();return;}
+parts.forEach(function(p){
+var row=document.createElement("div");row.className="file";var name=document.createElement("div");name.className="fname";name.textContent=p.name;
+var detail=document.createElement("small");detail.className="fdetail";detail.textContent=fmt(p.mm/1000,3)+" м контура · единицы: "+p.unit;name.appendChild(detail);
+var label=document.createElement("label");label.className="qtylabel";label.htmlFor="qty-"+p.id;label.textContent="Количество";
+var q=document.createElement("input");q.id="qty-"+p.id;q.className="qty";q.type="number";q.min="1";q.step="1";q.value=String(p.qty);q.dataset.id=p.id;
+var rm=document.createElement("button");rm.className="remove";rm.type="button";rm.dataset.id=p.id;rm.textContent="Удалить";
+row.append(name,label,q,rm);list.appendChild(row);
+if(p.unknown.length){var warning=document.createElement("div");warning.className="empty";warning.textContent="Не учтены элементы "+p.unknown.join(", ")+" в файле "+p.name+".";list.appendChild(warning);}
+});calc();
+}
+metalSelect.addEventListener("change",function(){renderThicknesses();renderRates();calc();});
+thicknessSelect.addEventListener("change",function(){renderRates();calc();});
+$("manual").addEventListener("input",calc);
+$("rates").addEventListener("change",function(e){var el=e.target;if(!el.classList.contains("rate"))return;var c=active(),v=el.value.trim()===""?null:Number(el.value);if(v!==null&&(!Number.isFinite(v)||v<0)){el.value="";return;}if(el.dataset.field==="cut")c.cut=v;else c.rates[Number(el.dataset.index)]=v;save();calc();});
+$("addForm").addEventListener("submit",function(e){e.preventDefault();var metal=$("metalName").value.trim(),t=Number($("thickness").value);if(!metal||!Number.isFinite(t)||t<=0)return;if(data.combos.some(function(c){return c.metal.toLowerCase()===metal.toLowerCase()&&Number(c.thickness)===t;})){$("settingsStatus").textContent="Такой материал и толщина уже есть.";return;}var c={id:"new-"+Date.now().toString(36),metal:metal,thickness:t,rates:[null,null,null,null],cut:null};data.combos.push(c);save();renderCombos(metal,t);$("metalName").value="";$("thickness").value="";$("settingsStatus").textContent="Добавлено. Заполните ставки из таблицы.";});
+$("choose").addEventListener("click",function(){$("files").click();});
+$("files").addEventListener("change",async function(e){var chosen=Array.from(e.target.files||[]),messages=[];for(var file of chosen){try{var parsed=parseDxf(await file.text());parts.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:file.name,mm:parsed.mm,unit:parsed.unit,unknown:parsed.unknown,qty:1});messages.push(file.name+": "+fmt(parsed.mm/1000,3)+" м контура");}catch(err){messages.push(file.name+": "+err.message);}}$("fileStatus").textContent=messages.join(". ");e.target.value="";renderFiles();});
+$("fileList").addEventListener("change",function(e){if(!e.target.classList.contains("qty"))return;var p=parts.find(function(x){return x.id===e.target.dataset.id;}),q=Math.floor(Number(e.target.value));if(!p||!Number.isFinite(q)||q<1){if(p)e.target.value=String(p.qty);return;}p.qty=q;calc();});
+$("fileList").addEventListener("click",function(e){var b=e.target.closest(".remove");if(!b)return;parts=parts.filter(function(p){return p.id!==b.dataset.id;});renderFiles();});
+renderCombos();
+})();
+</script>
+</body></html>
+

@@ -107,6 +107,26 @@ dialog{width:min(880px,92vw);border:0;border-radius:22px;padding:0;box-shadow:0 
 .dinfo{display:flex;flex-wrap:wrap;gap:20px;padding:14px 22px 18px;font-size:13px;color:var(--muted)}.dinfo b{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,20px);opacity:0;padding:12px 16px;border-radius:12px;background:var(--navy);color:#fff;font-size:13px;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
 .mbar{display:none}
+.devbtn{border:0;background:none;padding:0;color:#9aa3b2;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.devbtn:hover{color:var(--blue)}
+.dev{margin-top:18px;border:2px solid var(--navy);border-radius:24px;background:#fff;padding:24px}
+.dev-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.dev-head h2{margin:0;font-size:22px;letter-spacing:-.03em}.dev-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.badge{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:999px;background:var(--lime);color:var(--navy);font-size:11px;font-weight:800;vertical-align:middle}
+.btn.dark{background:var(--navy);color:#fff}.btn.dark:hover{background:var(--navy2)}.btn.sm{padding:9px 13px;font-size:12.5px;border-radius:10px}.btn.red{background:#fff;color:#b8382c;box-shadow:inset 0 0 0 1px #efc9c4}.btn.red:hover{background:#fff5f4}
+.dev-tabs{max-width:460px;margin-bottom:18px}
+.draft{margin:0 0 14px;padding:11px 14px;border-radius:12px;background:#fff6e0;color:#7a5a12;font-size:13px;line-height:1.5}
+.ed-top{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:14px 0}.ed-top .field{flex:1;min-width:220px}.ed-top .field input{padding-right:14px}
+.ed td,.ed th{padding:6px}.ed input{width:84px;height:36px;border:1px solid #dfe3ea;border-radius:9px;padding:0 8px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;outline:none}.ed input:focus{border-color:#7d97da;box-shadow:0 0 0 3px #7d97da26}.ed input.bad{border-color:#d9534f;background:#fff4f3}.ed tbody tr{cursor:default}.ed tbody tr:hover td{background:none}
+.ed-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pub{margin-top:18px;padding:16px;border-radius:16px;background:#f5f7fa}.pub h3{margin:0 0 6px;font-size:15px}.pub p,.pub li{color:var(--muted);font-size:13px;line-height:1.55}.pub ol{margin:8px 0;padding-left:20px}.pub .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pub input{flex:1;min-width:220px;height:42px;border:1px solid #dfe3ea;border-radius:10px;padding:0 12px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.dstatus{min-height:18px;margin-top:10px;font-size:13px;font-weight:600}.dstatus.ok{color:#4d7a1f}.dstatus.err{color:#b8382c}
+.cost{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.9fr);gap:18px;align-items:start}
+.cgroup{margin-bottom:16px;padding:16px;border:1px solid #edf0f3;border-radius:16px}.cgroup h3{margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.cf{display:grid;gap:5px;font-size:12px;font-weight:700;color:#4b566b}.cf input,.cf select{height:40px;width:100%;border:1px solid #dfe3ea;border-radius:10px;padding:0 10px;font-size:14px;font-weight:600;background:#fff;outline:none}.cf input:focus,.cf select:focus{border-color:#7d97da}
+.cnote{margin:10px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.cres{position:sticky;top:80px}.cres .result{padding:22px}.cres .total{font-size:44px}.cmp{margin-top:14px;padding:12px 14px;border-radius:12px;background:#ffffff12;font-size:12.5px;line-height:1.55;color:#d6dff0}.cmp b{color:var(--lime)}
+.pwd{width:min(400px,92vw)}.pwd form{padding:22px}.pwd h3{margin:0 0 6px}.pwd p{margin:0 0 14px;color:var(--muted);font-size:13px}.pwd input{width:100%;height:46px;border:1px solid #dfe3ea;border-radius:12px;padding:0 14px;font-size:15px;outline:none}.pwd .row{display:flex;gap:8px;justify-content:flex-end;margin-top:14px}.pwd .err{min-height:18px;margin-top:8px;color:#b8382c;font-size:12.5px}
+@media(max-width:940px){.cost{grid-template-columns:1fr}.cres{position:static}}
 @media(max-width:940px){.hero{grid-template-columns:1fr;padding-top:36px}.calc{grid-template-columns:1fr}.right{position:static}.how{grid-template-columns:1fr}
 .mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:16px;background:var(--navy);color:#fff;box-shadow:0 10px 30px #15234166;font-size:12px}.mbar b{color:var(--lime);font-size:20px;margin-left:8px}.mbar a{font-size:13px;font-weight:700;color:var(--lime);text-decoration:none}.foot{padding-bottom:90px}.toast{bottom:84px}}
 @media(max-width:640px){.wrap{padding:0 16px}nav{display:none}.card{padding:18px}.total{font-size:44px}.tiers{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}
@@ -128,7 +148,7 @@ dialog{width:min(880px,92vw);border:0;border-radius:22px;padding:0;box-shadow:0 
 <h1>Загрузите&nbsp;чертёж&nbsp;—<br><em>цена за минуту.</em></h1>
 <p>Калькулятор сам измерит длину реза и посчитает врезки по вашему DXF, а затем применит прайс по металлу, толщине и объёму заказа.</p>
 <div class="hero-cta"><a class="btn lime" href="#calc">Рассчитать стоимость</a><button class="btn ghost" id="demoBtn" type="button">Попробовать на примере</button></div>
-<ul class="facts"><li><b>8</b>металлов</li><li><b>0,5–22 мм</b>толщина</li><li><b>4</b>ступени цены за объём</li></ul>
+<ul class="facts"><li><b id="factMetals">8</b><span id="factMetalsW">металлов</span></li><li><b id="factThick">0,5–22 мм</b>толщина</li><li><b>4</b>ступени цены за объём</li></ul>
 </div>
 <div class="hero-art" aria-hidden="true">
 <svg viewBox="0 0 440 290" fill="none">
@@ -195,6 +215,91 @@ dialog{width:min(880px,92vw);border:0;border-radius:22px;padding:0;box-shadow:0 
 </div></aside>
 </section>
 
+<section id="dev" class="wrap" hidden><div class="dev">
+<div class="dev-head"><div><h2>Режим разработчика<span class="badge">видите только вы</span></h2><p>Здесь меняются цены сайта и считается себестоимость. Клиенты этот раздел не видят.</p></div><button class="btn red sm" id="devExit" type="button">Выйти из режима</button></div>
+<div class="seg dev-tabs" role="group" aria-label="Раздел"><button type="button" id="tabPrices" class="on" aria-pressed="true">Цены сайта<small>прайс для клиентов</small></button><button type="button" id="tabCost" aria-pressed="false">Себестоимость<small>расчёт как у племянника</small></button></div>
+
+<div id="paneP">
+<div class="draft" id="draftNote" hidden>Есть изменения, которые ещё не опубликованы. Калькулятор выше уже считает по ним, но клиенты пока видят старые цены.</div>
+<div id="edMetals" class="chips"></div>
+<div class="ed-top"><label class="field">Название металла<input id="edName" type="text" maxlength="40"></label><button class="btn ghost sm" id="edAddMetal" type="button">＋ Новый металл</button><button class="btn red sm" id="edDelMetal" type="button">Удалить этот металл</button></div>
+<div class="tablewrap"><table class="ed" id="edTable"></table></div>
+<div class="ed-actions"><button class="btn ghost sm" id="edAddRow" type="button">＋ Добавить толщину</button></div>
+<div class="pub">
+<h3>Опубликовать новые цены</h3>
+<p>Пока вы не нажмёте «Опубликовать», изменения видны только на этом компьютере. После публикации новые цены увидят все клиенты примерно через 1–2 минуты.</p>
+<div class="row"><button class="btn dark" id="pubBtn" type="button">Опубликовать на сайт</button><button class="btn ghost sm" id="dlBtn" type="button">Скачать файл цен</button><button class="btn red sm" id="resetBtn" type="button">Отменить изменения</button></div>
+<div class="dstatus" id="pubStatus" role="status"></div>
+<div id="keyBox" hidden>
+<p style="margin-top:14px"><b>Нужен ключ GitHub (один раз).</b> Сайт хранится на GitHub, и менять его может только владелец. Ключ — это разрешение менять именно файл цен.</p>
+<ol><li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">создание ключа на GitHub</a> (войдите в аккаунт владельца сайта).</li><li>Имя — любое, срок — например, 1 год.</li><li>«Repository access» → «Only select repositories» → выберите <b>metrazh-metal-calculator</b>.</li><li>«Permissions» → «Contents» → <b>Read and write</b>. Нажмите «Generate token» и скопируйте ключ.</li></ol>
+<div class="row"><input id="keyInput" type="password" placeholder="github_pat_…" autocomplete="off"><button class="btn dark sm" id="keySave" type="button">Сохранить ключ</button></div>
+<p>Ключ хранится только в этом браузере. <button class="linkbtn" id="keyForget" type="button">Забыть ключ</button></p>
+</div>
+</div>
+</div>
+
+<div id="paneC" hidden>
+<p class="draft" style="background:#eef3ff;color:#2b4478">Это расчёт «как у племянника»: сколько деталь стоит <b>вам</b> (металл, газ, свет, оператор, аренда) и сколько брать с клиента с наценкой. Все цифры ниже — <b>примерные</b>, замените их своими, когда приедет станок. Они сохраняются только на этом компьютере и на сайт не попадают.</p>
+<div class="cost">
+<div id="costForm">
+<div class="cgroup"><h3>Деталь</h3><div class="cgrid">
+<label class="cf" style="grid-column:1/-1">Взять из загруженного чертежа<select id="c_src"></select></label>
+<label class="cf">Длина реза 1 детали, м<input data-c="len" inputmode="decimal"></label>
+<label class="cf">Врезок на 1 деталь<input data-c="pierces" inputmode="numeric"></label>
+<label class="cf">Габарит X, мм<input data-c="dx" inputmode="decimal"></label>
+<label class="cf">Габарит Y, мм<input data-c="dy" inputmode="decimal"></label>
+<label class="cf">Партия, шт<input data-c="qty" inputmode="numeric"></label>
+</div></div>
+<div class="cgroup"><h3>Режим резки и газ</h3><div class="cgrid">
+<label class="cf">Скорость резки, м/мин<input data-c="speed" inputmode="decimal"></label>
+<label class="cf">Расход на 1 врезку, ₽<input data-c="pierceCost" inputmode="decimal"></label>
+<label class="cf">Газ<select data-c="gas"><option value="o2">Кислород (баллон)</option><option value="n2">Азот (баллон)</option><option value="air">Воздух (компрессор)</option></select></label>
+<label class="cf">Диаметр сопла, мм<input data-c="nozzle" inputmode="decimal"></label>
+<label class="cf">Давление газа, бар<input data-c="pressure" inputmode="decimal"></label>
+<label class="cf">Цена баллона, ₽<input data-c="cylPrice" inputmode="decimal"></label>
+<label class="cf">Объём баллона, л<input data-c="cylVol" inputmode="decimal"></label>
+<label class="cf">Давление в баллоне, бар<input data-c="cylBar" inputmode="decimal"></label>
+</div><p class="cnote">Воздух от компрессора отдельно не считается: компрессор входит в мощность станка ниже.</p></div>
+<div class="cgroup"><h3>Станок и электричество</h3><div class="cgrid">
+<label class="cf">Станок + чиллер + вытяжка, кВт<input data-c="kw" inputmode="decimal"></label>
+<label class="cf">Электричество, ₽ за кВт·ч<input data-c="tariff" inputmode="decimal"></label>
+</div></div>
+<div class="cgroup"><h3>Металл</h3><div class="cgrid">
+<label class="cf">Чей металл<select data-c="ownMetal"><option value="0">Наш (покупаем лист)</option><option value="1">Заказчика (не считаем)</option></select></label>
+<label class="cf">Цена листа, ₽<input data-c="sheetPrice" inputmode="decimal"></label>
+<label class="cf">Длина листа, мм<input data-c="sheetL" inputmode="decimal"></label>
+<label class="cf">Ширина листа, мм<input data-c="sheetW" inputmode="decimal"></label>
+</div><p class="cnote">Металл считается по габариту детали, без раскладки на листе.</p></div>
+<div class="cgroup"><h3>Оператор и накладные</h3><div class="cgrid">
+<label class="cf">Лизинг / кредит за станок, ₽ в мес<input data-c="lease" inputmode="decimal"></label>
+<label class="cf">Аренда помещения, ₽ в мес<input data-c="rent" inputmode="decimal"></label>
+<label class="cf">Коммунальные, ₽ в мес<input data-c="util" inputmode="decimal"></label>
+<label class="cf">Оплата оператора, ₽ в час<input data-c="operator" inputmode="decimal"></label>
+<label class="cf">Загрузка станка, %<input data-c="load" inputmode="decimal"></label>
+</div><p class="cnote">Загрузка — какую часть из 168 рабочих часов в месяц станок реально режет. Накладные делятся на эти часы.</p></div>
+<div class="cgroup"><h3>Наценка и налоги</h3><div class="cgrid">
+<label class="cf">Наценка, %<input data-c="margin" inputmode="decimal"></label>
+<label class="cf">Налоги, %<input data-c="tax" inputmode="decimal"></label>
+</div></div>
+<button class="btn ghost sm" id="costReset" type="button">Вернуть примерные цифры</button>
+</div>
+<div class="cres"><div class="result">
+<div class="rhead"><span class="rtitle">Себестоимость 1 шт</span></div>
+<div class="total" id="cTotal" style="margin-top:14px">—</div>
+<div class="rows">
+<div class="r"><span>Цена для клиента, 1 шт<small>с наценкой и налогами</small></span><b id="cPrice">—</b></div>
+<div class="r"><span>Прибыль с 1 шт</span><b id="cProfit">—</b></div>
+<div class="r"><span>Итого за партию<small id="cQty"></small></span><b id="cBatch">—</b></div>
+</div>
+<div class="rows" id="cBreak" style="margin-top:14px"></div>
+<div class="sub" id="cMeta"></div>
+<div class="cmp" id="cCmp"></div>
+</div></div>
+</div>
+</div>
+</div></section>
+
 <section id="how" class="wrap sec">
 <div class="sec-head"><span class="eyebrow">Как это работает</span><h2>Три шага до цены</h2></div>
 <div class="how">
@@ -221,7 +326,8 @@ dialog{width:min(880px,92vw);border:0;border-radius:22px;padding:0;box-shadow:0 
 </section>
 </main>
 
-<footer><div class="wrap foot"><span>© Метраж · калькулятор лазерной резки металла</span><span>Расчёт ориентировочный; окончательную цену подтверждает специалист.</span></div></footer>
+<footer><div class="wrap foot"><span>© Метраж · калькулятор лазерной резки металла</span><span>Расчёт ориентировочный; окончательную цену подтверждает специалист.</span><button class="devbtn" id="devBtn" type="button">Режим разработчика</button></div></footer>
+<dialog class="pwd" id="pwdDlg"><form id="pwdForm" method="dialog"><h3>Режим разработчика</h3><p>Введите пароль, чтобы менять цены.</p><input id="pwdInput" type="password" autocomplete="current-password" aria-label="Пароль"><div class="err" id="pwdErr"></div><div class="row"><button class="btn ghost sm" type="button" id="pwdCancel">Отмена</button><button class="btn dark sm" type="submit">Войти</button></div></form></dialog>
 
 <div class="mbar" id="mbar"><span>Итого<b id="mTotal">—</b></span><a href="#result">Смета ↓</a></div>
 <dialog id="viewer"><div class="dh"><b id="vName"></b><button class="x" id="vClose" type="button" aria-label="Закрыть">×</button></div><div class="big" id="vBody"></div><div class="dinfo" id="vInfo"></div></dialog>
@@ -231,7 +337,7 @@ dialog{width:min(880px,92vw);border:0;border-radius:22px;padding:0;box-shadow:0 
 (function(){
 "use strict";
 /* Прайс: [толщина, до 100 м, 101–500 м, 501–3000 м, врезка ₽/шт, свыше 3000 м] — порядок как в таблице дяди */
-var METALS=[
+var DEFAULT_METALS=[
 {name:"Конструкционная сталь",rows:[[0.5,42,29,23,0.5,19],[0.8,43,29,23,0.5,19],[1,43,29,23,0.5,20],[1.5,45,29,27,0.5,21],[2,47,36,29,0.5,23],[2.5,52,41,31,0.5,27],[3,80,67,52,1,35],[4,92,75,65,2,40],[5,110,86,75,2,44],[6,138,99,88,2,52],[8,190,127,111,3,88],[10,247,207,153,5,106],[12,293,230,184,6,138],[14,397,305,259,8,207],[16,523,374,339,10,276],[20,730,512,443,15,368],[22,950,660,547,20,460]]},
 {name:"Нержавеющая сталь",rows:[[0.5,52,48,40,1,30],[0.8,53,49,41,1,32],[1,57,51,42,1,33],[1.5,61,55,44,1,40],[2,83,75,60,1,53],[3,132,108,67,2,65],[4,182,146,101,2,85],[5,270,224,187,4,105],[6,339,288,247,4,153],[8,420,385,339,5,245],[10,570,535,466,7,362],[12,720,685,593,9,479]]},
 {name:"Алюминий / дюраль",rows:[[1,46,41,32,1,26],[1.5,50,45,35,1,30],[2,54,51,40,1,32],[3,123,115,81,2,64],[4,207,183,144,2,83],[5,322,223,224,4,102],[6,414,339,305,4,148],[8,638,535,477,7,242],[10,770,693,633,10,385],[12,900,851,789,12,528]]},
@@ -241,6 +347,8 @@ var METALS=[
 {name:"Бронза",rows:[[0.5,54,49,45,1,31],[0.8,54,49,45,1,31],[1,81,58,46,1,35],[1.5,109,92,75,1,63],[2,161,127,104,1,86],[3,242,190,155,2,132],[4,420,339,282,2,236],[5,638,569,454,7,339]]},
 {name:"Оцинкованная сталь",rows:[[0.5,43,29,23,0.5,19],[0.8,44,29,24,0.5,19],[1,44,30,24,0.5,21],[1.5,46,30,28,0.5,22],[2,48,37,30,0.5,24],[2.5,53,41,32,1,28],[3,81,69,53,1,36]]}
 ];
+/* Цены по умолчанию; настоящие загружаются из prices.json (его меняет режим разработчика) */
+var METALS=JSON.parse(JSON.stringify(DEFAULT_METALS)),PUBLISHED=JSON.parse(JSON.stringify(DEFAULT_METALS));
 var TIERS=["до 100 м","101–500 м","501–3 000 м","свыше 3 000 м"],LIMITS=[100,500,3000];
 var st={m:0,t:2,own:true,files:[],extraM:0,extraP:0,uid:0,priceTab:0};
 var $=function(id){return document.getElementById(id);};
@@ -414,7 +522,7 @@ function update(){var c=calc(),m=METALS[st.m],has=c.lenM>0;
   $("next").innerHTML=nx;}
  $("tiers").innerHTML=TIERS.map(function(t,i){return'<div class="tier'+(has&&i===c.tier?" on":"")+'"><span>'+t+'</span><b>'+fmt(rateOf(c.r,i))+' ₽/м</b></div>';}).join("");
  [].forEach.call(document.querySelectorAll("#fileList .file"),function(el){var f=fileById(el);if(!f||f.error)return;var one=f.mm/1000*c.rate+f.pierces*c.pc;el.querySelector("[data-p]").textContent=rub(one*f.qty);el.querySelector("[data-p1]").textContent=f.qty>1?"1 шт — "+rub(one):"за 1 шт";});
- renderPrice(c);}
+ renderPrice(c);if(dev.on)refreshCost();}
 
 /* ---------- Прайс ---------- */
 function renderPrice(c){c=c||calc();var pm=METALS[st.priceTab],same=st.priceTab===st.m,has=c.lenM>0;
@@ -437,7 +545,96 @@ $("copyBtn").onclick=function(){if(calc().lenM<=0){toast("Сначала доб�
 $("printBtn").onclick=function(){window.print();};
 $("demoBtn").onclick=loadDemo;$("demoBtn2").onclick=loadDemo;
 
-renderMetals();renderFiles();update();
+/* ---------- Цены из файла prices.json ---------- */
+var PASS="c4ac6c1558ee2f2de7efce924ca98bd3c43e70c7e706188c704592192c8daf1d",REPO="bigboygorilla/metrazh-metal-calculator",DRAFT="metrazh-draft",KEY="metrazh-gh",COSTK="metrazh-cost";
+var dev={on:false,em:0};
+function clone(x){return JSON.parse(JSON.stringify(x));}
+function toFile(ms){return{updated:new Date().toISOString().slice(0,10),columns:["толщина, мм","до 100 м, ₽/м","101–500 м, ₽/м","501–3000 м, ₽/м","свыше 3000 м, ₽/м","врезка, ₽/шт"],metals:ms.map(function(m){return{name:m.name,rows:m.rows.map(function(r){return[r[0],r[1],r[2],r[3],r[5],r[4]];})};})};}
+function fromFile(j){if(!j||!Array.isArray(j.metals))return null;var ms=j.metals.map(function(m){return{name:String(m.name||"Без названия").slice(0,40),rows:(m.rows||[]).map(function(r){return[+r[0],+r[1],+r[2],+r[3],+r[5],+r[4]];}).filter(function(r){return r.length===6&&r.every(function(v){return isFinite(v)&&v>=0;})&&r[0]>0;}).sort(function(a,b){return a[0]-b[0];})};}).filter(function(m){return m.rows.length;});return ms.length?ms:null;}
+function renderFacts(){var all=[];METALS.forEach(function(m){m.rows.forEach(function(r){all.push(r[0]);});});$("factMetals").textContent=METALS.length;$("factMetalsW").textContent=plural(METALS.length,["металл","металла","металлов"]);$("factThick").textContent=fmt(Math.min.apply(null,all))+"–"+fmt(Math.max.apply(null,all))+" мм";}
+function applyMetals(ms){METALS=ms;if(st.m>=METALS.length)st.m=0;if(st.priceTab>=METALS.length)st.priceTab=st.m;setMetal(st.m);renderFacts();}
+fetch("prices.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){var ms=fromFile(j);if(!ms)return;PUBLISHED=ms;
+ if(!dev.on||!localStorage.getItem(DRAFT)){applyMetals(clone(ms));if(dev.on)renderEditor();}}).catch(function(){});
+
+/* ---------- Режим разработчика: вход ---------- */
+function sha(s){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return[].map.call(new Uint8Array(b),function(x){return("0"+x.toString(16)).slice(-2);}).join("");});}
+$("devBtn").onclick=function(){if(sessionStorage.getItem("metrazh-dev")==="1"){openDev(true);return;}$("pwdInput").value="";$("pwdErr").textContent="";$("pwdDlg").showModal();$("pwdInput").focus();};
+$("pwdCancel").onclick=function(){$("pwdDlg").close();};
+$("pwdForm").addEventListener("submit",function(e){e.preventDefault();if(!(window.crypto&&crypto.subtle)){$("pwdErr").textContent="Откройте сайт по https — иначе браузер не проверит пароль.";return;}
+ sha($("pwdInput").value).then(function(h){if(h===PASS){sessionStorage.setItem("metrazh-dev","1");$("pwdDlg").close();openDev(true);}else{$("pwdErr").textContent="Неверный пароль";$("pwdInput").select();}});});
+function openDev(scroll){dev.on=true;$("dev").hidden=false;var d=null;try{d=fromFile(JSON.parse(localStorage.getItem(DRAFT)));}catch(e){}if(d)applyMetals(d);dev.em=st.m;
+ $("keyBox").hidden=!!localStorage.getItem(KEY);renderEditor();initCost();refreshCost();if(scroll)$("dev").scrollIntoView({behavior:"smooth"});}
+$("devExit").onclick=function(){dev.on=false;sessionStorage.removeItem("metrazh-dev");$("dev").hidden=true;applyMetals(clone(PUBLISHED));toast("Вы вышли из режима разработчика");};
+function setTab(t){$("paneP").hidden=t!=="p";$("paneC").hidden=t!=="c";$("tabPrices").classList.toggle("on",t==="p");$("tabCost").classList.toggle("on",t==="c");$("tabPrices").setAttribute("aria-pressed",t==="p");$("tabCost").setAttribute("aria-pressed",t==="c");}
+$("tabPrices").onclick=function(){setTab("p");};$("tabCost").onclick=function(){setTab("c");refreshCost();};
+
+/* ---------- Режим разработчика: редактор цен ---------- */
+var EDC=[0,1,2,3,5,4];
+function isDirty(){return JSON.stringify(METALS)!==JSON.stringify(PUBLISHED);}
+function saveDraft(){if(isDirty())localStorage.setItem(DRAFT,JSON.stringify(toFile(METALS)));else localStorage.removeItem(DRAFT);$("draftNote").hidden=!isDirty();}
+function refreshAll(){setMetal(st.m);renderFacts();}
+function renderEdChips(){$("edMetals").innerHTML=METALS.map(function(m,i){return'<button type="button" class="chip'+(i===dev.em?" on":"")+'" data-i="'+i+'">'+esc(m.name)+'</button>';}).join("");}
+function renderEditor(){if(dev.em>=METALS.length)dev.em=0;var m=METALS[dev.em];renderEdChips();$("edName").value=m.name;
+ $("edTable").innerHTML='<thead><tr><th>Толщина, мм</th>'+TIERS.map(function(t){return"<th>"+t+"<small>₽ за метр</small></th>";}).join("")+'<th>Врезка<small>₽ за штуку</small></th><th></th></tr></thead><tbody>'+
+  m.rows.map(function(r,ri){return'<tr>'+EDC.map(function(ci){return'<td><input inputmode="decimal" data-r="'+ri+'" data-c="'+ci+'" value="'+r[ci]+'"></td>';}).join("")+'<td><button class="x" type="button" data-del="'+ri+'" aria-label="Удалить толщину">×</button></td></tr>';}).join("")+'</tbody>';
+ $("draftNote").hidden=!isDirty();}
+$("edMetals").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b){dev.em=+b.dataset.i;renderEditor();}});
+$("edTable").addEventListener("input",function(e){var el=e.target;if(el.dataset.r==null)return;var c=+el.dataset.c,v=parseFloat(el.value.replace(",","."));var ok=isFinite(v)&&v>=0&&(c!==0||v>0);el.classList.toggle("bad",!ok);if(!ok)return;
+ METALS[dev.em].rows[+el.dataset.r][c]=v;if(c!==0){saveDraft();refreshAll();}});
+$("edTable").addEventListener("change",function(e){var el=e.target;if(el.dataset.r==null||+el.dataset.c!==0||el.classList.contains("bad"))return;var rows=METALS[dev.em].rows;rows.sort(function(a,b){return a[0]-b[0];});
+ for(var i=1;i<rows.length;i++)if(rows[i][0]===rows[i-1][0]){toast("Толщина "+fmt(rows[i][0])+" мм встречается дважды");break;}saveDraft();refreshAll();renderEditor();});
+$("edTable").addEventListener("click",function(e){var b=e.target.closest("[data-del]");if(!b)return;var rows=METALS[dev.em].rows;if(rows.length<=1){toast("Должна остаться хотя бы одна толщина");return;}rows.splice(+b.dataset.del,1);saveDraft();refreshAll();renderEditor();});
+$("edAddRow").onclick=function(){var rows=METALS[dev.em].rows,last=rows[rows.length-1].slice();last[0]=+(last[0]+1).toFixed(2);rows.push(last);saveDraft();refreshAll();renderEditor();var ins=$("edTable").querySelectorAll('input[data-c="0"]');ins[ins.length-1].select();toast("Добавлена строка — впишите толщину и цены");};
+$("edName").addEventListener("input",function(){var v=this.value.trim();if(!v)return;METALS[dev.em].name=v.slice(0,40);saveDraft();renderEdChips();renderMetals();renderPrice();update();});
+$("edAddMetal").onclick=function(){METALS.push({name:"Новый металл",rows:[[1,0,0,0,0,0]]});dev.em=METALS.length-1;saveDraft();renderFacts();renderMetals();update();renderEditor();$("edName").select();};
+$("edDelMetal").onclick=function(){if(METALS.length<=1){toast("Должен остаться хотя бы один металл");return;}var i=dev.em;if(!confirm("Удалить «"+METALS[i].name+"» со всеми ценами?"))return;METALS.splice(i,1);
+ if(st.m>i)st.m--;else if(st.m===i)st.m=0;if(st.priceTab>i)st.priceTab--;else if(st.priceTab===i)st.priceTab=st.m;dev.em=0;saveDraft();refreshAll();renderEditor();};
+$("resetBtn").onclick=function(){if(!isDirty()){toast("Неопубликованных изменений нет");return;}if(!confirm("Отменить все неопубликованные изменения цен?"))return;localStorage.removeItem(DRAFT);applyMetals(clone(PUBLISHED));renderEditor();toast("Изменения отменены");};
+$("dlBtn").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(toFile(METALS),null,1)],{type:"application/json"}));a.download="prices.json";document.body.appendChild(a);a.click();a.remove();};
+
+/* ---------- Режим разработчика: публикация на GitHub ---------- */
+function b64(s){var by=new TextEncoder().encode(s),bin="";for(var i=0;i<by.length;i+=0x8000)bin+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(bin);}
+function pubStatus(t,cls){var e=$("pubStatus");e.textContent=t;e.className="dstatus"+(cls?" "+cls:"");}
+$("pubBtn").onclick=function(){var key=localStorage.getItem(KEY);if(!key){$("keyBox").hidden=false;pubStatus("Сначала добавьте ключ GitHub — инструкция ниже.","err");return;}
+ if(document.querySelectorAll("#edTable input.bad").length){pubStatus("Исправьте ячейки, выделенные красным.","err");return;}
+ var api="https://api.github.com/repos/"+REPO+"/contents/prices.json",h={"Authorization":"Bearer "+key,"Accept":"application/vnd.github+json"},snap=clone(METALS),body=JSON.stringify(toFile(snap),null,1)+"\n",btn=$("pubBtn");
+ pubStatus("Публикую…");btn.disabled=true;
+ fetch(api+"?ref=main",{headers:h,cache:"no-store"}).then(function(r){if(r.status===404)return null;if(!r.ok)throw r;return r.json();})
+ .then(function(cur){var p={message:"Цены обновлены через режим разработчика",content:b64(body),branch:"main"};if(cur)p.sha=cur.sha;return fetch(api,{method:"PUT",headers:h,body:JSON.stringify(p)});})
+ .then(function(r){if(!r.ok)throw r;PUBLISHED=snap;saveDraft();pubStatus("Готово! Через 1–2 минуты новые цены увидят все клиенты.","ok");},
+  function(r){var s=r&&r.status;pubStatus(s===401?"Ключ не подходит или устарел — создайте новый.":s===403||s===404?"У ключа нет права менять сайт. Проверьте пункт «Contents: Read and write».":s===409||s===422?"Файл только что изменился — нажмите «Опубликовать» ещё раз.":"Не получилось опубликовать. Проверьте интернет и попробуйте ещё раз.","err");if(s===401||s===403||s===404)$("keyBox").hidden=false;})
+ .then(function(){btn.disabled=false;});};
+$("keySave").onclick=function(){var v=$("keyInput").value.trim();if(!/^(github_pat_|ghp_)\w{20,}$/.test(v)){pubStatus("Это не похоже на ключ GitHub — он начинается с github_pat_.","err");return;}localStorage.setItem(KEY,v);$("keyInput").value="";$("keyBox").hidden=true;pubStatus("Ключ сохранён. Теперь можно публиковать.","ok");};
+$("keyForget").onclick=function(){localStorage.removeItem(KEY);pubStatus("Ключ удалён из этого браузера.","ok");};
+
+/* ---------- Режим разработчика: себестоимость (как у племянника) ---------- */
+var COST_DEF={len:5.2,pierces:8,dx:300,dy:200,qty:50,speed:3,pierceCost:0.5,gas:"o2",nozzle:1.5,pressure:1.5,cylPrice:1500,cylVol:40,cylBar:150,kw:20,tariff:8,ownMetal:"0",sheetPrice:8000,sheetL:2500,sheetW:1250,lease:150000,rent:50000,util:10000,operator:400,load:50,margin:30,tax:6};
+var cost=clone(COST_DEF),costSrc="";
+function fillCost(keys){[].forEach.call(document.querySelectorAll("#costForm [data-c]"),function(el){var k=el.dataset.c;if((!keys||keys.indexOf(k)>=0)&&document.activeElement!==el)el.value=cost[k];});}
+function initCost(){cost=clone(COST_DEF);try{var s=JSON.parse(localStorage.getItem(COSTK));if(s)for(var k in COST_DEF)if(s[k]!=null)cost[k]=s[k];}catch(e){}fillCost();}
+function onCost(e){var el=e.target,k=el.dataset.c;if(!k)return;cost[k]=el.value;if(["len","pierces","dx","dy","qty"].indexOf(k)>=0)costSrc="";localStorage.setItem(COSTK,JSON.stringify(cost));refreshCost();}
+$("costForm").addEventListener("input",onCost);$("costForm").addEventListener("change",onCost);
+$("c_src").addEventListener("change",function(e){e.stopPropagation();costSrc=this.value;refreshCost();});
+$("costReset").onclick=function(){if(!confirm("Вернуть примерные цифры вместо ваших?"))return;localStorage.removeItem(COSTK);costSrc="";initCost();refreshCost();};
+function cn(k){var x=parseFloat(String(cost[k]).replace(/\s/g,"").replace(",","."));return isFinite(x)&&x>0?x:0;}
+function refreshCost(){if(!dev.on)return;
+ var good=st.files.filter(function(f){return!f.error;}),sel=$("c_src"),opts='<option value="">— вписать вручную —</option>'+good.map(function(f){return'<option value="'+f.id+'">'+esc(f.name)+' · '+f.qty+' шт</option>';}).join("");
+ if(sel.innerHTML!==opts)sel.innerHTML=opts;var f=good.filter(function(x){return String(x.id)===costSrc;})[0];if(!f)costSrc="";sel.value=costSrc;
+ if(f){cost.len=+(f.mm/1000).toFixed(4);cost.pierces=f.pierces;cost.dx=+f.w.toFixed(1);cost.dy=+f.h.toFixed(1);cost.qty=f.qty;fillCost(["len","pierces","dx","dy","qty"]);}
+ var len=cn("len"),pier=Math.round(cn("pierces")),qty=Math.max(1,Math.round(cn("qty"))),speed=cn("speed"),tmin=speed?len/speed:0,th=tmin/60;
+ var metal=cost.ownMetal==="1"||!(cn("sheetL")*cn("sheetW"))?0:cn("sheetPrice")/(cn("sheetL")*cn("sheetW"))*cn("dx")*cn("dy");
+ var pierceC=pier*cn("pierceCost"),flow=9.48*Math.pow(cn("nozzle"),2)*(cn("pressure")+1.013),gasLiter=cn("cylVol")*cn("cylBar")?cn("cylPrice")/(cn("cylVol")*cn("cylBar")):0,gas=cost.gas==="air"?0:flow*tmin*gasLiter;
+ var elec=cn("kw")*th*cn("tariff"),oper=cn("operator")*th,hours=168*cn("load")/100,over=hours?(cn("lease")+cn("rent")+cn("util"))/hours*th:0;
+ var one=metal+pierceC+gas+elec+oper+over,marg=one*cn("margin")/100,tax=(one+marg)*cn("tax")/100,price=one+marg+tax;
+ $("cTotal").innerHTML=fmt(one,2)+" <small>₽</small>";$("cPrice").textContent=rub(price);$("cProfit").textContent=rub(marg);$("cQty").textContent=qty+" шт";$("cBatch").textContent=rub(price*qty);
+ var R=function(n,v,s){return'<div class="r"><span>'+n+(s?"<small>"+s+"</small>":"")+'</span><b>'+rub(v)+'</b></div>';};
+ $("cBreak").innerHTML=R("Металл",metal,cost.ownMetal==="1"?"металл заказчика":"доля листа по габариту")+R("Врезки",pierceC,pier+" × "+fmt(cn("pierceCost"))+" ₽")+R("Газ",gas,cost.gas==="air"?"компрессор — в электричестве":fmt(flow,1)+" л/мин")+R("Электричество",elec)+R("Оператор",oper)+R("Накладные",over,"лизинг, аренда, коммуналка")+R("Наценка "+fmt(cn("margin"))+"%",marg)+R("Налоги "+fmt(cn("tax"))+"%",tax);
+ $("cMeta").textContent="Время резки 1 шт: "+fmt(tmin,2)+" мин · рез на партию: "+fmt(len*qty,1)+" м · врезок на партию: "+fmt(pier*qty,0);
+ var r=row(),tier=tierOf(len*qty),pp=len*rateOf(r,tier)+pier*r[4];
+ $("cCmp").innerHTML="Для сравнения: <b>по прайсу сайта</b> ("+esc(METALS[st.m].name)+", "+fmt(r[0])+" мм — как выбрано в калькуляторе выше, ступень «"+TIERS[tier]+"») эта деталь стоит <b>"+rub(pp)+"</b> за 1 шт."+(cost.ownMetal==="1"?"":" Прайс — только резка, без металла: для честного сравнения выберите «металл заказчика».");}
+
+renderMetals();renderFiles();update();renderFacts();
+if(sessionStorage.getItem("metrazh-dev")==="1")openDev(false);
 window.__metrazh={parseDxf:parseDxf,addParsed:addParsed,renderFiles:renderFiles,update:update,calc:calc,st:st};
 })();
 </script>

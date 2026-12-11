@@ -130,6 +130,20 @@ dialog{width:min(880px,92vw);border:0;border-radius:22px;padding:0;box-shadow:0 
 .ed-top{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:14px 0}.ed-top .field{flex:1;min-width:220px}.ed-top .field input{padding-right:14px}
 .ed td,.ed th{padding:6px}.ed input{width:84px;height:36px;border:1px solid #dfe3ea;border-radius:9px;padding:0 8px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;outline:none}.ed input:focus{border-color:#7d97da;box-shadow:0 0 0 3px #7d97da26}.ed input.bad{border-color:#d9534f;background:#fff4f3}.ed tbody tr{cursor:default}.ed tbody tr:hover td{background:none}
 .ed-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.howto{margin:0 0 16px;padding:14px 16px 14px 36px;border-radius:14px;background:#eef3ff;color:#2b4478;font-size:14px;line-height:1.7}
+.ed-hint{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.5}
+.ed input.chg{background:#fff3b0;border-color:#e2c44a}
+.savebar{position:sticky;bottom:12px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px;padding:16px 18px;border-radius:18px;background:#f5f7fa;border:2px solid #e3e7ee;box-shadow:0 10px 30px #0b1a3320}
+.savebar.dirty{background:#fffbe6;border-color:#e2c44a}
+.savebar-txt{flex:1;min-width:220px}.savebar-txt b{display:block;font-size:15px}.savebar-txt span{display:block;margin-top:3px;color:var(--muted);font-size:12.5px;line-height:1.45}
+.savebar-btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.savebtn{min-width:240px;padding:18px 30px;border:0;border-radius:16px;background:var(--lime);color:var(--navy);font:inherit;font-size:19px;font-weight:800;cursor:pointer;box-shadow:inset 0 -3px 0 #0000001f}
+.savebtn:hover{filter:brightness(.96)}.savebtn:disabled{opacity:.6;cursor:wait}
+.savebar .dstatus{flex-basis:100%;margin-top:0}
+.savebar .dstatus:empty{display:none}
+.keyline{margin:12px 0 0;font-size:12.5px;color:#9aa3b2}
+.keyhow{margin-top:12px}.keyhow summary{cursor:pointer;font-size:13px;font-weight:600}
+@media(max-width:640px){.savebar{position:static}.savebtn{width:100%;min-width:0}.savebar-btns{width:100%;flex-direction:column-reverse;align-items:stretch}}
 .pub{margin-top:18px;padding:16px;border-radius:16px;background:#f5f7fa}.pub h3{margin:0 0 6px;font-size:15px}.pub p,.pub li{color:var(--muted);font-size:13px;line-height:1.55}.pub ol{margin:8px 0;padding-left:20px}.pub .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.pub input{flex:1;min-width:220px;height:42px;border:1px solid #dfe3ea;border-radius:10px;padding:0 12px;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
 .dstatus{min-height:18px;margin-top:10px;font-size:13px;font-weight:600}.dstatus.ok{color:#4d7a1f}.dstatus.err{color:#b8382c}
 .cost{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(300px,.9fr);gap:18px;align-items:start}
@@ -247,31 +261,32 @@ dialog{width:min(880px,92vw);border:0;border-radius:22px;padding:0;box-shadow:0 
 </section>
 
 <section id="dev" class="wrap" hidden><div class="dev">
-<div class="dev-head"><div><h2>Режим разработчика<span class="badge">видите только вы</span></h2><p>Здесь меняются цены сайта и считается себестоимость. Клиенты этот раздел не видят.</p></div><button class="btn red sm" id="devExit" type="button">Выйти из режима</button></div>
-<div class="seg dev-tabs" role="group" aria-label="Раздел"><button type="button" id="tabPrices" class="on" aria-pressed="true">Цены сайта<small>прайс для клиентов</small></button><button type="button" id="tabCost" aria-pressed="false">Себестоимость<small>расчёт как у племянника</small></button></div>
+<div class="dev-head"><div><h2>Режим разработчика<span class="badge">видите только вы</span></h2><p>Клиенты этот раздел не видят.</p></div><button class="btn red sm" id="devExit" type="button">Выйти</button></div>
+<div class="seg dev-tabs" role="group" aria-label="Раздел"><button type="button" id="tabPrices" class="on" aria-pressed="true">Цены сайта<small>что видят клиенты</small></button><button type="button" id="tabCost" aria-pressed="false">Себестоимость<small>сколько деталь стоит вам</small></button></div>
 
 <div id="paneP">
-<div class="draft" id="draftNote" hidden>Есть изменения, которые ещё не опубликованы. Калькулятор выше уже считает по ним, но клиенты пока видят старые цены.</div>
+<ol class="howto"><li><b>Выберите металл</b> — кнопки ниже.</li><li><b>Нажмите на любую цену</b> и впишите новую. Изменённые цены подсвечиваются жёлтым.</li><li><b>Нажмите большую зелёную кнопку «Сохранить цены»</b> внизу.</li></ol>
 <div id="edMetals" class="chips"></div>
-<div class="ed-top"><label class="field">Название металла<input id="edName" type="text" maxlength="40"></label><button class="btn ghost sm" id="edAddMetal" type="button">＋ Новый металл</button><button class="btn red sm" id="edDelMetal" type="button">Удалить этот металл</button></div>
+<div class="ed-top"><label class="field">Название металла<input id="edName" type="text" maxlength="40"></label><button class="btn ghost sm" id="edAddMetal" type="button">＋ Добавить металл</button><button class="btn red sm" id="edDelMetal" type="button">Удалить этот металл</button></div>
+<p class="ed-hint">Цены — в рублях за 1 метр реза. Какая колонка применяется, зависит от общего метража заказа. «Врезка» — цена одного прожига, в рублях за штуку.</p>
 <div class="tablewrap"><table class="ed" id="edTable"></table></div>
 <div class="ed-actions"><button class="btn ghost sm" id="edAddRow" type="button">＋ Добавить толщину</button></div>
-<div class="pub">
-<h3>Опубликовать новые цены</h3>
-<p>Пока вы не нажмёте «Опубликовать», изменения видны только на этом компьютере. После публикации новые цены увидят все клиенты примерно через 1–2 минуты.</p>
-<div class="row"><button class="btn dark" id="pubBtn" type="button">Опубликовать на сайт</button><button class="btn ghost sm" id="dlBtn" type="button">Скачать файл цен</button><button class="btn red sm" id="resetBtn" type="button">Отменить изменения</button></div>
+<div class="savebar" id="saveBar">
+<div class="savebar-txt"><b id="saveState">Изменений нет</b><span id="saveSub">Цены на сайте совпадают с таблицей.</span></div>
+<div class="savebar-btns"><button class="btn red sm" id="resetBtn" type="button">Отменить изменения</button><button class="savebtn" id="pubBtn" type="button">Сохранить цены</button></div>
 <div class="dstatus" id="pubStatus" role="status"></div>
-<div id="keyBox" hidden>
-<p style="margin-top:14px"><b>Нужен ключ GitHub (один раз).</b> Сайт хранится на GitHub, и менять его может только владелец. Ключ — это разрешение менять именно файл цен.</p>
-<ol><li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">создание ключа на GitHub</a> (войдите в аккаунт владельца сайта).</li><li>Имя — любое, срок — например, 1 год.</li><li>«Repository access» → «Only select repositories» → выберите <b>metrazh-metal-calculator</b>.</li><li>«Permissions» → «Contents» → <b>Read and write</b>. Нажмите «Generate token» и скопируйте ключ.</li></ol>
-<div class="row"><input id="keyInput" type="password" placeholder="github_pat_…" autocomplete="off"><button class="btn dark sm" id="keySave" type="button">Сохранить ключ</button></div>
-<p>Ключ хранится только в этом браузере. <button class="linkbtn" id="keyForget" type="button">Забыть ключ</button></p>
 </div>
+<div class="pub" id="keyBox" hidden>
+<h3>Ключ для сохранения — нужен один раз</h3>
+<p>Сайт хранится на GitHub. Чтобы цены сохранились для всех клиентов, этому компьютеру нужен ключ. Его создаёт владелец сайта и присылает вам. Вставьте ключ сюда один раз — дальше кнопка «Сохранить цены» будет работать сама.</p>
+<div class="row"><input id="keyInput" type="password" placeholder="github_pat_…" autocomplete="off"><button class="btn dark sm" id="keySave" type="button">Запомнить ключ</button></div>
+<details class="keyhow"><summary>Как создать ключ (для владельца сайта)</summary><ol><li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">создание ключа на GitHub</a> и войдите в аккаунт владельца сайта.</li><li>Имя — любое, срок — например, 1 год.</li><li>«Repository access» → «Only select repositories» → <b>metrazh-metal-calculator</b>.</li><li>«Permissions» → «Contents» → <b>Read and write</b>. Нажмите «Generate token» и скопируйте ключ.</li></ol></details>
 </div>
+<p class="keyline"><button class="linkbtn" id="dlBtn" type="button">Скачать файл цен</button> · <button class="linkbtn" id="keyShow" type="button">Ключ для сохранения</button> · <button class="linkbtn" id="keyForget" type="button">Забыть ключ на этом компьютере</button></p>
 </div>
 
 <div id="paneC" hidden>
-<p class="draft" style="background:#eef3ff;color:#2b4478">Это расчёт «как у племянника»: сколько деталь стоит <b>вам</b> (металл, газ, свет, оператор, аренда) и сколько брать с клиента с наценкой. Все цифры ниже — <b>примерные</b>, замените их своими, когда приедет станок. Они сохраняются только на этом компьютере и на сайт не попадают.</p>
+<p class="draft" style="background:#eef3ff;color:#2b4478">Здесь считается, сколько деталь стоит <b>вам</b> (металл, газ, свет, оператор, аренда) и сколько брать с клиента с наценкой. Все цифры ниже — <b>примерные</b>, замените их своими, когда приедет станок. Они сохраняются только на этом компьютере и на сайт не попадают.</p>
 <div class="cost">
 <div id="costForm">
 <div class="cgroup"><h3>Деталь</h3><div class="cgrid">
@@ -369,7 +384,7 @@ dialog{width:min(880px,92vw);border:0;border-radius:22px;padding:0;box-shadow:0 
 <script>
 (function(){
 "use strict";
-/* Прайс: [толщина, до 100 м, 101–500 м, 501–3000 м, врезка ₽/шт, свыше 3000 м] — порядок как в таблице дяди */
+/* Прайс: [толщина, до 100 м, 101–500 м, 501–3000 м, врезка ₽/шт, свыше 3000 м] */
 var DEFAULT_METALS=[
 {name:"Конструкционная сталь",rows:[[0.5,42,29,23,0.5,19],[0.8,43,29,23,0.5,19],[1,43,29,23,0.5,20],[1.5,45,29,27,0.5,21],[2,47,36,29,0.5,23],[2.5,52,41,31,0.5,27],[3,80,67,52,1,35],[4,92,75,65,2,40],[5,110,86,75,2,44],[6,138,99,88,2,52],[8,190,127,111,3,88],[10,247,207,153,5,106],[12,293,230,184,6,138],[14,397,305,259,8,207],[16,523,374,339,10,276],[20,730,512,443,15,368],[22,950,660,547,20,460]]},
 {name:"Нержавеющая сталь",rows:[[0.5,52,48,40,1,30],[0.8,53,49,41,1,32],[1,57,51,42,1,33],[1.5,61,55,44,1,40],[2,83,75,60,1,53],[3,132,108,67,2,65],[4,182,146,101,2,85],[5,270,224,187,4,105],[6,339,288,247,4,153],[8,420,385,339,5,245],[10,570,535,466,7,362],[12,720,685,593,9,479]]},
@@ -636,7 +651,7 @@ $("pwdCancel").onclick=function(){$("pwdDlg").close();};
 $("pwdForm").addEventListener("submit",function(e){e.preventDefault();if(!(window.crypto&&crypto.subtle)){$("pwdErr").textContent="Откройте сайт по https — иначе браузер не проверит пароль.";return;}
  sha($("pwdInput").value).then(function(h){if(h===PASS){sessionStorage.setItem("metrazh-dev","1");$("pwdDlg").close();openDev(true);}else{$("pwdErr").textContent="Неверный пароль";$("pwdInput").select();}});});
 function openDev(scroll){dev.on=true;$("dev").hidden=false;var d=null;try{d=fromFile(JSON.parse(localStorage.getItem(DRAFT)));}catch(e){}if(d)applyMetals(d);dev.em=st.m;
- $("keyBox").hidden=!!localStorage.getItem(KEY);renderEditor();initCost();refreshCost();if(scroll)$("dev").scrollIntoView({behavior:"smooth"});}
+ $("keyBox").hidden=true;renderEditor();initCost();refreshCost();if(scroll)$("dev").scrollIntoView({behavior:"smooth"});}
 $("devExit").onclick=function(){dev.on=false;sessionStorage.removeItem("metrazh-dev");$("dev").hidden=true;applyMetals(clone(PUBLISHED));toast("Вы вышли из режима разработчика");};
 function setTab(t){$("paneP").hidden=t!=="p";$("paneC").hidden=t!=="c";$("tabPrices").classList.toggle("on",t==="p");$("tabCost").classList.toggle("on",t==="c");$("tabPrices").setAttribute("aria-pressed",t==="p");$("tabCost").setAttribute("aria-pressed",t==="c");}
 $("tabPrices").onclick=function(){setTab("p");};$("tabCost").onclick=function(){setTab("c");refreshCost();};
@@ -644,16 +659,19 @@ $("tabPrices").onclick=function(){setTab("p");};$("tabCost").onclick=function(){
 /* ---------- Режим разработчика: редактор цен ---------- */
 var EDC=[0,1,2,3,5,4];
 function isDirty(){return JSON.stringify(METALS)!==JSON.stringify(PUBLISHED);}
-function saveDraft(){if(isDirty())localStorage.setItem(DRAFT,JSON.stringify(toFile(METALS)));else localStorage.removeItem(DRAFT);$("draftNote").hidden=!isDirty();}
+function saveDraft(){if(isDirty())localStorage.setItem(DRAFT,JSON.stringify(toFile(METALS)));else localStorage.removeItem(DRAFT);saveBar();}
+function pubRow(t){var m=METALS[dev.em],pm=PUBLISHED[dev.em];if(!pm||pm.name!==m.name)pm=PUBLISHED.filter(function(x){return x.name===m.name;})[0]||pm;if(!pm)return null;for(var i=0;i<pm.rows.length;i++)if(pm.rows[i][0]===t)return pm.rows[i];return null;}
+function markChanged(){[].forEach.call(document.querySelectorAll("#edTable tbody tr"),function(tr,ri){var r=METALS[dev.em].rows[ri];if(!r)return;var p=pubRow(r[0]);[].forEach.call(tr.querySelectorAll("input"),function(el){var c=+el.dataset.c;el.classList.toggle("chg",!p||p[c]!==r[c]);});});}
+function saveBar(){var d=isDirty();$("saveBar").classList.toggle("dirty",d);$("saveState").textContent=d?"Есть несохранённые изменения":"Изменений нет";$("saveSub").textContent=d?"Калькулятор на этой странице уже считает по новым ценам. Клиенты увидят их после «Сохранить цены».":"Цены на сайте совпадают с таблицей.";}
 function refreshAll(){setMetal(st.m);renderFacts();}
 function renderEdChips(){$("edMetals").innerHTML=METALS.map(function(m,i){return'<button type="button" class="chip'+(i===dev.em?" on":"")+'" data-i="'+i+'">'+esc(m.name)+'</button>';}).join("");}
 function renderEditor(){if(dev.em>=METALS.length)dev.em=0;var m=METALS[dev.em];renderEdChips();$("edName").value=m.name;
  $("edTable").innerHTML='<thead><tr><th>Толщина, мм</th>'+TIERS.map(function(t){return"<th>"+t+"<small>₽ за метр</small></th>";}).join("")+'<th>Врезка<small>₽ за штуку</small></th><th></th></tr></thead><tbody>'+
   m.rows.map(function(r,ri){return'<tr>'+EDC.map(function(ci){return'<td><input inputmode="decimal" data-r="'+ri+'" data-c="'+ci+'" value="'+r[ci]+'"></td>';}).join("")+'<td><button class="x" type="button" data-del="'+ri+'" aria-label="Удалить толщину">×</button></td></tr>';}).join("")+'</tbody>';
- $("draftNote").hidden=!isDirty();}
+ markChanged();saveBar();}
 $("edMetals").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b){dev.em=+b.dataset.i;renderEditor();}});
 $("edTable").addEventListener("input",function(e){var el=e.target;if(el.dataset.r==null)return;var c=+el.dataset.c,v=parseFloat(el.value.replace(",","."));var ok=isFinite(v)&&v>=0&&(c!==0||v>0);el.classList.toggle("bad",!ok);if(!ok)return;
- METALS[dev.em].rows[+el.dataset.r][c]=v;if(c!==0){saveDraft();refreshAll();}});
+ METALS[dev.em].rows[+el.dataset.r][c]=v;if(c!==0){saveDraft();refreshAll();}markChanged();});
 $("edTable").addEventListener("change",function(e){var el=e.target;if(el.dataset.r==null||+el.dataset.c!==0||el.classList.contains("bad"))return;var rows=METALS[dev.em].rows;rows.sort(function(a,b){return a[0]-b[0];});
  for(var i=1;i<rows.length;i++)if(rows[i][0]===rows[i-1][0]){toast("Толщина "+fmt(rows[i][0])+" мм встречается дважды");break;}saveDraft();refreshAll();renderEditor();});
 $("edTable").addEventListener("click",function(e){var b=e.target.closest("[data-del]");if(!b)return;var rows=METALS[dev.em].rows;if(rows.length<=1){toast("Должна остаться хотя бы одна толщина");return;}rows.splice(+b.dataset.del,1);saveDraft();refreshAll();renderEditor();});
@@ -662,25 +680,26 @@ $("edName").addEventListener("input",function(){var v=this.value.trim();if(!v)re
 $("edAddMetal").onclick=function(){METALS.push({name:"Новый металл",rows:[[1,0,0,0,0,0]]});dev.em=METALS.length-1;saveDraft();renderFacts();renderMetals();update();renderEditor();$("edName").select();};
 $("edDelMetal").onclick=function(){if(METALS.length<=1){toast("Должен остаться хотя бы один металл");return;}var i=dev.em;if(!confirm("Удалить «"+METALS[i].name+"» со всеми ценами?"))return;METALS.splice(i,1);
  if(st.m>i)st.m--;else if(st.m===i)st.m=0;if(st.priceTab>i)st.priceTab--;else if(st.priceTab===i)st.priceTab=st.m;dev.em=0;saveDraft();refreshAll();renderEditor();};
-$("resetBtn").onclick=function(){if(!isDirty()){toast("Неопубликованных изменений нет");return;}if(!confirm("Отменить все неопубликованные изменения цен?"))return;localStorage.removeItem(DRAFT);applyMetals(clone(PUBLISHED));renderEditor();toast("Изменения отменены");};
+$("resetBtn").onclick=function(){if(!isDirty()){toast("Изменений нет");return;}if(!confirm("Вернуть цены, которые сейчас на сайте? Ваши несохранённые правки пропадут."))return;localStorage.removeItem(DRAFT);applyMetals(clone(PUBLISHED));renderEditor();toast("Изменения отменены");};
 $("dlBtn").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(toFile(METALS),null,1)],{type:"application/json"}));a.download="prices.json";document.body.appendChild(a);a.click();a.remove();};
 
 /* ---------- Режим разработчика: публикация на GitHub ---------- */
 function b64(s){var by=new TextEncoder().encode(s),bin="";for(var i=0;i<by.length;i+=0x8000)bin+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(bin);}
 function pubStatus(t,cls){var e=$("pubStatus");e.textContent=t;e.className="dstatus"+(cls?" "+cls:"");}
-$("pubBtn").onclick=function(){var key=localStorage.getItem(KEY);if(!key){$("keyBox").hidden=false;pubStatus("Сначала добавьте ключ GitHub — инструкция ниже.","err");return;}
+$("pubBtn").onclick=function(){if(!isDirty()){pubStatus("Вы ничего не меняли — сохранять нечего.","ok");return;}var key=localStorage.getItem(KEY);if(!key){$("keyBox").hidden=false;pubStatus("Нужен ключ для сохранения — вставьте его ниже (один раз).","err");$("keyBox").scrollIntoView({behavior:"smooth",block:"center"});return;}
  if(document.querySelectorAll("#edTable input.bad").length){pubStatus("Исправьте ячейки, выделенные красным.","err");return;}
  var api="https://api.github.com/repos/"+REPO+"/contents/prices.json",h={"Authorization":"Bearer "+key,"Accept":"application/vnd.github+json"},snap=clone(METALS),body=JSON.stringify(toFile(snap),null,1)+"\n",btn=$("pubBtn");
- pubStatus("Публикую…");btn.disabled=true;
+ pubStatus("Сохраняю…");btn.disabled=true;
  fetch(api+"?ref=main",{headers:h,cache:"no-store"}).then(function(r){if(r.status===404)return null;if(!r.ok)throw r;return r.json();})
  .then(function(cur){var p={message:"Цены обновлены через режим разработчика",content:b64(body),branch:"main"};if(cur)p.sha=cur.sha;return fetch(api,{method:"PUT",headers:h,body:JSON.stringify(p)});})
- .then(function(r){if(!r.ok)throw r;PUBLISHED=snap;saveDraft();pubStatus("Готово! Через 1–2 минуты новые цены увидят все клиенты.","ok");},
-  function(r){var s=r&&r.status;pubStatus(s===401?"Ключ не подходит или устарел — создайте новый.":s===403||s===404?"У ключа нет права менять сайт. Проверьте пункт «Contents: Read and write».":s===409||s===422?"Файл только что изменился — нажмите «Опубликовать» ещё раз.":"Не получилось опубликовать. Проверьте интернет и попробуйте ещё раз.","err");if(s===401||s===403||s===404)$("keyBox").hidden=false;})
+ .then(function(r){if(!r.ok)throw r;PUBLISHED=snap;saveDraft();markChanged();pubStatus("Сохранено! Через 1–2 минуты новые цены увидят все клиенты.","ok");toast("Цены сохранены");},
+  function(r){var s=r&&r.status;pubStatus(s===401?"Ключ не подходит или устарел — попросите новый у владельца сайта.":s===403||s===404?"У ключа нет права менять сайт. Проверьте пункт «Contents: Read and write».":s===409||s===422?"Не успело сохраниться — нажмите «Сохранить цены» ещё раз.":"Не получилось сохранить. Проверьте интернет и попробуйте ещё раз.","err");if(s===401||s===403||s===404)$("keyBox").hidden=false;})
  .then(function(){btn.disabled=false;});};
-$("keySave").onclick=function(){var v=$("keyInput").value.trim();if(!/^(github_pat_|ghp_)\w{20,}$/.test(v)){pubStatus("Это не похоже на ключ GitHub — он начинается с github_pat_.","err");return;}localStorage.setItem(KEY,v);$("keyInput").value="";$("keyBox").hidden=true;pubStatus("Ключ сохранён. Теперь можно публиковать.","ok");};
-$("keyForget").onclick=function(){localStorage.removeItem(KEY);pubStatus("Ключ удалён из этого браузера.","ok");};
+$("keySave").onclick=function(){var v=$("keyInput").value.trim();if(!/^(github_pat_|ghp_)\w{20,}$/.test(v)){pubStatus("Это не похоже на ключ GitHub — он начинается с github_pat_.","err");return;}localStorage.setItem(KEY,v);$("keyInput").value="";$("keyBox").hidden=true;pubStatus("Ключ запомнен. Теперь нажмите «Сохранить цены».","ok");}
+$("keyShow").onclick=function(){$("keyBox").hidden=!$("keyBox").hidden;};;
+$("keyForget").onclick=function(){localStorage.removeItem(KEY);pubStatus("Ключ удалён с этого компьютера.","ok");};
 
-/* ---------- Режим разработчика: себестоимость (как у племянника) ---------- */
+/* ---------- Режим разработчика: себестоимость ---------- */
 var COST_DEF={len:5.2,pierces:8,dx:300,dy:200,qty:50,speed:3,pierceCost:0.5,gas:"o2",nozzle:1.5,pressure:1.5,cylPrice:1500,cylVol:40,cylBar:150,kw:20,tariff:8,ownMetal:"0",sheetPrice:8000,sheetL:2500,sheetW:1250,lease:150000,rent:50000,util:10000,operator:400,load:50,margin:30,tax:6};
 var cost=clone(COST_DEF),costSrc="";
 function fillCost(keys){[].forEach.call(document.querySelectorAll("#costForm [data-c]"),function(el){var k=el.dataset.c;if((!keys||keys.indexOf(k)>=0)&&document.activeElement!==el)el.value=cost[k];});}

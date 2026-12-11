@@ -107,6 +107,19 @@ dialog{width:min(880px,92vw);border:0;border-radius:22px;padding:0;box-shadow:0 
 .dinfo{display:flex;flex-wrap:wrap;gap:20px;padding:14px 22px 18px;font-size:13px;color:var(--muted)}.dinfo b{color:var(--ink)}
 .toast{position:fixed;left:50%;bottom:24px;z-index:60;transform:translate(-50%,20px);opacity:0;padding:12px 16px;border-radius:12px;background:var(--navy);color:#fff;font-size:13px;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
 .mbar{display:none}
+.seg.seg3{grid-template-columns:repeat(3,1fr)}
+.thk{display:grid;grid-template-columns:40px minmax(0,1fr) 40px 86px;gap:10px;align-items:center}
+.thk input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--navy);cursor:pointer}
+.thk-b{width:40px;height:40px;border:1px solid #dfe3ea;border-radius:12px;background:#fff;font-size:20px;cursor:pointer;color:var(--navy)}.thk-b:hover{background:#f1f4f9}
+.thk output{display:block;padding:9px 6px;border-radius:12px;background:var(--navy);color:var(--lime);font-size:16px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.thk-ticks{position:relative;height:16px;margin:4px 146px 0 50px;font-size:11px;color:#8a94a6}.thk-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.thk-note{min-height:18px;margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5}.thk-note.calc{color:var(--warn)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px}
+.sprev{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:16px;padding:12px;border-radius:14px;background:#f6f7f5}
+.sthumb{width:84px;height:84px;cursor:default;background:#fff}.sthumb path{fill:none;stroke:#d23b2f;stroke-width:1.3}.sthumb svg{display:block;width:100%;height:100%}
+.sinfo{flex:1;min-width:160px}.sinfo b{display:block;font-size:14px}.sinfo .warn{display:block;margin-top:3px;font-size:12px;color:#b8382c}
+@media(max-width:640px){.thk{grid-template-columns:40px minmax(0,1fr) 40px}.thk output{grid-column:1/-1;grid-row:1}.thk-ticks{margin:4px 50px 0}.seg.seg3 button{font-size:12px;padding:10px 4px}}
+.mnote{margin:16px 0;padding:11px 13px;border-radius:12px;background:#fff6e0;color:#7a5a12;font-size:13px;line-height:1.5}
 .devbtn{border:0;background:none;padding:0;color:#9aa3b2;font-size:12px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.devbtn:hover{color:var(--blue)}
 .dev{margin-top:18px;border:2px solid var(--navy);border-radius:24px;background:#fff;padding:24px}
 .dev-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.dev-head h2{margin:0;font-size:22px;letter-spacing:-.03em}.dev-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
@@ -148,7 +161,7 @@ dialog{width:min(880px,92vw);border:0;border-radius:22px;padding:0;box-shadow:0 
 <h1>Загрузите&nbsp;чертёж&nbsp;—<br><em>цена за минуту.</em></h1>
 <p>Калькулятор сам измерит длину реза и посчитает врезки по вашему DXF, а затем применит прайс по металлу, толщине и объёму заказа.</p>
 <div class="hero-cta"><a class="btn lime" href="#calc">Рассчитать стоимость</a><button class="btn ghost" id="demoBtn" type="button">Попробовать на примере</button></div>
-<ul class="facts"><li><b id="factMetals">8</b><span id="factMetalsW">металлов</span></li><li><b id="factThick">0,5–22 мм</b>толщина</li><li><b>4</b>ступени цены за объём</li></ul>
+<ul class="facts"><li><b id="factMetals">8</b><span id="factMetalsW">металлов</span></li><li><b id="factThick">0,5–30 мм</b>толщина</li><li><b>4</b>ступени цены за объём</li></ul>
 </div>
 <div class="hero-art" aria-hidden="true">
 <svg viewBox="0 0 440 290" fill="none">
@@ -180,20 +193,38 @@ dialog{width:min(880px,92vw);border:0;border-radius:22px;padding:0;box-shadow:0 
 </div>
 
 <div class="card" id="ownCard">
-<div class="card-head"><span class="step">02</span><div><h2>Металл и толщина</h2><p>Цены прайса — за резку. Металл может быть ваш или наш.</p></div></div>
+<div class="card-head"><span class="step">02</span><div><h2>Металл и толщина</h2></div></div>
 <div class="seg" role="group" aria-label="Чей металл">
-<button type="button" id="ownYes" class="on" aria-pressed="true">Мой металл<small>привезу сам</small></button>
-<button type="button" id="ownNo" aria-pressed="false">Металл исполнителя<small>цену металла уточним</small></button>
+<button type="button" id="ownYes" class="on" aria-pressed="true">Свой металл</button>
+<button type="button" id="ownNo" aria-pressed="false">Металл исполнителя</button>
 </div>
 <div class="lbl" id="metalsLbl">Металл</div><div id="metals" class="chips" role="group" aria-labelledby="metalsLbl"></div>
-<div class="lbl" id="thickLbl">Толщина, мм</div><div id="thick" class="chips th" role="group" aria-labelledby="thickLbl"></div>
+<div class="lbl" id="thickLbl">Толщина металла</div>
+<div class="thk"><button type="button" class="thk-b" id="tMinus" aria-label="Тоньше на 0,1 мм">−</button><input type="range" id="tRange" min="0.5" max="30" step="0.1" value="2" aria-labelledby="thickLbl"><button type="button" class="thk-b" id="tPlus" aria-label="Толще на 0,1 мм">+</button><output id="tOut" for="tRange">2 мм</output></div>
+<div class="thk-ticks" aria-hidden="true"><span style="left:0">0,5</span><span style="left:32.2%">10</span><span style="left:66.1%">20</span><span style="left:100%">30 мм</span></div>
+<div class="thk-note" id="thickNote"></div>
 </div>
 
 <div class="card" id="manualCard">
-<div class="card-head"><span class="step">03</span><div><h2>Без чертежа или дополнительно</h2><p>Нет DXF — впишите длину реза и число врезок вручную. Есть DXF — сюда только то, чего нет в файлах.</p></div></div>
+<div class="card-head"><span class="step">03</span><div><h2>Нет чертежа?</h2><p>Выберите форму детали и впишите размеры — калькулятор сам посчитает длину реза и врезки.</p></div></div>
+<div class="seg seg3" role="group" aria-label="Форма детали"><button type="button" class="on" data-shape="rect" aria-pressed="true">Прямоугольник</button><button type="button" data-shape="circle" aria-pressed="false">Круг</button><button type="button" data-shape="manual" aria-pressed="false">Знаю длину реза</button></div>
+<div id="shapeForm">
+<div class="sgrid">
+<label class="field" data-only="rect">Длина<input id="sA" inputmode="decimal" value="200" autocomplete="off"><span class="unit">мм</span></label>
+<label class="field" data-only="rect">Ширина<input id="sB" inputmode="decimal" value="100" autocomplete="off"><span class="unit">мм</span></label>
+<label class="field" data-only="circle" hidden>Диаметр<input id="sD" inputmode="decimal" value="150" autocomplete="off"><span class="unit">мм</span></label>
+<label class="field">Отверстий<input id="sN" inputmode="numeric" value="4" autocomplete="off"><span class="unit">шт</span></label>
+<label class="field">Диаметр отверстий<input id="sd" inputmode="decimal" value="10" autocomplete="off"><span class="unit">мм</span></label>
+<label class="field">Сколько деталей<input id="sQ" inputmode="numeric" value="1" autocomplete="off"><span class="unit">шт</span></label>
+</div>
+<div class="sprev"><div class="thumb sthumb" id="sPrev"></div><div class="sinfo"><b id="sInfo">—</b><span id="sErr" class="warn"></span></div><button class="btn dark" id="sAdd" type="button">Добавить в расчёт</button></div>
+</div>
+<div id="manualForm" hidden>
+<p class="mnote">Длину реза и число врезок обычно знает только тот, кто чертил деталь. Если вы их не знаете — загрузите чертёж или выберите «Прямоугольник» / «Круг».</p>
 <div class="two">
 <label class="field">Длина реза<input id="extraM" type="text" inputmode="decimal" placeholder="0" autocomplete="off"><span class="unit">м</span></label>
 <label class="field">Врезки<input id="extraP" type="text" inputmode="numeric" placeholder="0" autocomplete="off"><span class="unit">шт</span></label>
+</div>
 </div>
 </div>
 </div>
@@ -321,6 +352,8 @@ dialog{width:min(880px,92vw);border:0;border-radius:22px;padding:0;box-shadow:0 
 <details><summary>Что такое врезка?</summary><p>Каждый отдельный контур — внешний край детали, каждое отверстие или паз — лазер начинает с прожига металла. Это и есть врезка. Калькулятор считает их по чертежу автоматически: у пластины с 15 отверстиями будет 16 врезок.</p></details>
 <details><summary>Как выбирается цена за метр?</summary><p>По общему метражу всего заказа: длины всех деталей умножаются на их количество и складываются. До 100 м — одна цена, от 101 до 500 м — ниже, от 501 до 3 000 м — ещё ниже, свыше 3 000 м — самая низкая.</p></details>
 <details><summary>Почему расчёт ориентировочный?</summary><p>Специалист проверит чертёж перед резкой: нет ли лишних линий, правильный ли масштаб, можно ли выгоднее разложить детали на листе. Обычно цена совпадает с расчётом, но последнее слово за ним.</p></details>
+<details><summary>У меня нет чертежа. Можно узнать цену?</summary><p>Да. Если деталь простая — прямоугольник или круг с отверстиями, — выберите форму в шаге 03 и впишите размеры: калькулятор сам посчитает длину реза и врезки. Для сложной детали нужен чертёж: его может сделать любой конструктор или мы сами.</p></details>
+<details><summary>Что такое длина реза?</summary><p>Это сколько метров проходит лазер, вырезая деталь: её внешний край плюс края всех отверстий. Знать её заранее не нужно — калькулятор считает её сам по чертежу или по размерам.</p></details>
 <details><summary>Мои чертежи куда-то отправляются?</summary><p>Нет. Файлы читаются прямо в вашем браузере, на сервер ничего не загружается.</p></details>
 </div>
 </section>
@@ -358,7 +391,18 @@ function rub(n){return fmt(Math.round(n*100)/100,2)+" ₽";}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function plural(n,f){n=Math.abs(Math.round(n))%100;var n1=n%10;if(n>10&&n<20)return f[2];if(n1>1&&n1<5)return f[1];if(n1===1)return f[0];return f[2];}
 function num(v){var x=parseFloat(String(v).replace(/\s/g,"").replace(",","."));return isFinite(x)&&x>0?x:0;}
-function row(){var rows=METALS[st.m].rows;for(var i=0;i<rows.length;i++)if(rows[i][0]===st.t)return rows[i];return rows[0];}
+/* Цена для любой толщины 0,5–30 мм: строка из прайса, иначе — по соседним строкам (между) или по наклону последних строк (толще максимума) */
+function rowFor(mi,t){var rows=METALS[mi].rows,n=rows.length,r,c,i;
+ for(i=0;i<n;i++)if(Math.abs(rows[i][0]-t)<1e-9)return{r:rows[i].slice(),kind:"exact"};
+ var rnd=function(c,v){return c===4?Math.round(v*10)/10:Math.round(v);};
+ if(t<rows[0][0]){r=rows[0].slice();r[0]=t;return{r:r,kind:"below",lim:rows[0][0]};}
+ if(t>rows[n-1][0]){var pts=rows.slice(Math.max(0,n-3)),last=rows[n-1];r=[t];
+  for(c=1;c<6;c++){var slope=0;if(pts.length>1){var xm=0,ym=0;pts.forEach(function(p){xm+=p[0];ym+=p[c];});xm/=pts.length;ym/=pts.length;var sxy=0,sxx=0;pts.forEach(function(p){sxy+=(p[0]-xm)*(p[c]-ym);sxx+=(p[0]-xm)*(p[0]-xm);});slope=sxx?Math.max(0,sxy/sxx):0;}
+   r[c]=rnd(c,last[c]+slope*(t-last[0]));}
+  return{r:r,kind:"above",lim:last[0]};}
+ for(i=0;i<n-1;i++)if(rows[i][0]<t&&t<rows[i+1][0]){var a=rows[i],b=rows[i+1],f=(t-a[0])/(b[0]-a[0]);r=[t];for(c=1;c<6;c++)r[c]=rnd(c,a[c]+(b[c]-a[c])*f);return{r:r,kind:"between",lo:a[0],hi:b[0]};}
+ return{r:rows[0].slice(),kind:"exact"};}
+function row(){return rowFor(st.m,st.t).r;}
 function rateOf(r,tier){return [r[1],r[2],r[3],r[5]][tier];}
 function tierOf(m){var w=Math.ceil(m-1e-9);return w<=100?0:w<=500?1:w<=3000?2:3;}
 var toastT;function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show");},2200);}
@@ -470,7 +514,7 @@ function addFiles(list){var all=[].slice.call(list),arr=all.filter(function(f){r
   $("fileStatus").textContent="Прочитано: "+ok+" из "+arr.length+(skip?" · пропущено не-DXF: "+skip:"");});}
 function svgOf(f){return'<svg viewBox="'+f.vb+'" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="'+f.d+'" vector-effect="non-scaling-stroke"/></svg>';}
 function renderFiles(){var box=$("fileList");
- if(!st.files.length){box.innerHTML='<div class="empty">Пока нет чертежей. Загрузите DXF — или впишите длину реза вручную в шаге 03.</div>';return;}
+ if(!st.files.length){box.innerHTML='<div class="empty">Пока нет деталей. Загрузите чертёж DXF — или, если чертежа нет, опишите деталь в шаге 03.</div>';return;}
  box.innerHTML=st.files.map(function(f){
   if(f.error)return'<div class="file bad" data-id="'+f.id+'"><div class="thumb err">!</div><div class="finfo"><b title="'+esc(f.name)+'">'+esc(f.name)+'</b><span class="warn">Не удалось прочитать: '+esc(f.error)+'</span></div><span></span><span></span><button class="x" type="button" data-act="del" aria-label="Убрать файл">×</button></div>';
   return'<div class="file" data-id="'+f.id+'"><button class="thumb" type="button" data-act="view" aria-label="Увеличить чертёж">'+svgOf(f)+'</button><div class="finfo"><b title="'+esc(f.name)+'">'+esc(f.name)+'</b><span>'+fmt(f.w,1)+' × '+fmt(f.h,1)+' мм · '+fmt(f.mm/1000,3)+' м реза · '+f.pierces+' '+plural(f.pierces,["врезка","врезки","врезок"])+'</span>'+(f.notes.length?'<span class="warn">'+esc(f.notes.join(" "))+'</span>':'')+'</div><div class="qty"><button type="button" data-act="minus" aria-label="Меньше">−</button><input type="number" min="1" step="1" value="'+f.qty+'" aria-label="Количество, шт"><button type="button" data-act="plus" aria-label="Больше">+</button></div><div class="fprice"><b data-p>—</b><small data-p1></small></div><button class="x" type="button" data-act="del" aria-label="Убрать файл">×</button></div>';}).join("");}
@@ -495,10 +539,39 @@ window.addEventListener("drop",function(e){e.preventDefault();if(!drop.contains(
 
 /* ---------- Металл ---------- */
 function renderMetals(){$("metals").innerHTML=METALS.map(function(m,i){return'<button type="button" class="chip'+(i===st.m?" on":"")+'" data-i="'+i+'" aria-pressed="'+(i===st.m)+'">'+m.name+'</button>';}).join("");
- $("thick").innerHTML=METALS[st.m].rows.map(function(r){var on=r[0]===st.t;return'<button type="button" class="chip'+(on?" on":"")+'" data-t="'+r[0]+'" aria-pressed="'+on+'">'+fmt(r[0])+'</button>';}).join("");}
-function setMetal(i,t){st.m=i;var rows=METALS[i].rows,want=t==null?st.t:t,best=rows[0][0];rows.forEach(function(r){if(Math.abs(r[0]-want)<Math.abs(best-want))best=r[0];});st.t=best;renderMetals();update();}
+ renderThick();}
+var TMIN=0.5,TMAX=30;
+function setT(v){v=Math.round(Math.min(TMAX,Math.max(TMIN,+v||TMIN))*10)/10;st.t=v;renderThick();update();}
+function renderThick(){$("tRange").value=st.t;$("tOut").textContent=fmt(st.t,1)+" мм";var k=rowFor(st.m,st.t),n=$("thickNote"),nm=METALS[st.m].name;
+ n.classList.toggle("calc",k.kind!=="exact");
+ n.textContent=k.kind==="exact"?"Цена из прайса.":k.kind==="between"?"Для "+fmt(st.t,1)+" мм в прайсе нет строки — цена рассчитана между "+fmt(k.lo)+" и "+fmt(k.hi)+" мм.":k.kind==="below"?"Тоньше "+fmt(k.lim)+" мм в прайсе нет — взята цена для "+fmt(k.lim)+" мм.":"В прайсе «"+nm+"» максимум "+fmt(k.lim)+" мм — для "+fmt(st.t,1)+" мм цена рассчитана примерно.";}
+function setMetal(i,t){st.m=i;if(t!=null)st.t=Math.round(t*10)/10;renderMetals();update();}
 $("metals").addEventListener("click",function(e){var b=e.target.closest("[data-i]");if(b){st.priceTab=+b.dataset.i;setMetal(+b.dataset.i);}});
-$("thick").addEventListener("click",function(e){var b=e.target.closest("[data-t]");if(b){st.t=+b.dataset.t;renderMetals();update();}});
+$("tRange").addEventListener("input",function(){setT(this.value);});
+$("tMinus").onclick=function(){setT(st.t-0.1);};$("tPlus").onclick=function(){setT(st.t+0.1);};
+
+/* ---------- Простая деталь без чертежа ---------- */
+var shape="rect";
+function shapeData(){var A=num($("sA").value),B=num($("sB").value),D=num($("sD").value),N=Math.floor(num($("sN").value)),d=num($("sd").value),Q=Math.max(1,Math.floor(num($("sQ").value))||1),err="";
+ if(N&&!d)err="Укажите диаметр отверстий.";
+ if(shape==="rect"){if(!A||!B)err="Укажите длину и ширину.";else if(N&&(d>=Math.min(A,B)*0.8||N*Math.pow(d*1.5,2)>A*B))err="Отверстия не помещаются в деталь — уменьшите их число или диаметр.";}
+ else{if(!D)err="Укажите диаметр.";else if(N&&(d>=D*0.4||N*Math.pow(d*1.5,2)>D*D*0.5))err="Отверстия не помещаются в деталь — уменьшите их число или диаметр.";}
+ return{A:A,B:B,D:D,N:N,d:d,Q:Q,err:err};}
+function shapeDxf(s){var o=["0","SECTION","2","HEADER","9","$INSUNITS","70","4","0","ENDSEC","0","SECTION","2","ENTITIES"],i;
+ function ln(a,b,c,d){o.push("0","LINE","8","0","10",a,"20",b,"11",c,"21",d);}function ci(x,y,r){o.push("0","CIRCLE","8","0","10",x,"20",y,"40",r);}
+ if(shape==="rect"){ln(0,0,s.A,0);ln(s.A,0,s.A,s.B);ln(s.A,s.B,0,s.B);ln(0,s.B,0,0);
+  if(s.N){var cols=Math.max(1,Math.min(s.N,Math.round(Math.sqrt(s.N*s.A/s.B)))),rows=Math.ceil(s.N/cols);for(i=0;i<s.N;i++){var rr=Math.floor(i/cols),inRow=rr===rows-1?s.N-cols*(rows-1):cols,cc=i%cols;ci(s.A*(cc+0.5)/inRow,s.B*(rr+0.5)/rows,s.d/2);}}}
+ else{var R=s.D/2;ci(R,R,R);if(s.N===1)ci(R,R,s.d/2);else for(i=0;i<s.N;i++){var a=2*Math.PI*i/s.N;ci(R+R*0.6*Math.cos(a),R+R*0.6*Math.sin(a),s.d/2);}}
+ o.push("0","ENDSEC","0","EOF");return o.join("\n");}
+function shapeName(s){return(shape==="rect"?"Прямоугольник "+fmt(s.A,1)+"×"+fmt(s.B,1)+" мм":"Круг Ø"+fmt(s.D,1)+" мм")+(s.N?", "+s.N+" отв. Ø"+fmt(s.d,1):"");}
+function renderShape(){if(shape==="manual")return;var s=shapeData();$("sErr").textContent=s.err;$("sAdd").disabled=!!s.err;
+ if(s.err){$("sPrev").innerHTML="";$("sInfo").textContent="—";return;}
+ var p=parseDxf(shapeDxf(s));$("sPrev").innerHTML=svgOf(p);$("sInfo").textContent=fmt(p.mm/1000,3)+" м реза · "+p.pierces+" "+plural(p.pierces,["врезка","врезки","врезок"])+(s.Q>1?" · "+s.Q+" шт":"");}
+function setShape(v){shape=v;[].forEach.call(document.querySelectorAll("[data-shape]"),function(b){var on=b.dataset.shape===v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
+ $("shapeForm").hidden=v==="manual";$("manualForm").hidden=v!=="manual";[].forEach.call(document.querySelectorAll("[data-only]"),function(l){l.hidden=l.dataset.only!==v;});renderShape();}
+[].forEach.call(document.querySelectorAll("[data-shape]"),function(b){b.onclick=function(){setShape(b.dataset.shape);};});
+["sA","sB","sD","sN","sd","sQ"].forEach(function(id){$(id).addEventListener("input",renderShape);});
+$("sAdd").onclick=function(){var s=shapeData();if(s.err)return;var f=addParsed(shapeName(s)+".dxf",shapeDxf(s));f.name=shapeName(s);f.qty=s.Q;renderFiles();update();toast("Деталь добавлена в расчёт");$("uploadCard").scrollIntoView({behavior:"smooth"});};
 function setOwn(v){st.own=v;$("ownYes").classList.toggle("on",v);$("ownNo").classList.toggle("on",!v);$("ownYes").setAttribute("aria-pressed",v);$("ownNo").setAttribute("aria-pressed",!v);update();}
 $("ownYes").onclick=function(){setOwn(true);};$("ownNo").onclick=function(){setOwn(false);};
 $("extraM").addEventListener("input",function(){st.extraM=num(this.value);update();});
@@ -510,9 +583,9 @@ function calc(){var r=row(),lenM=st.extraM,pierces=st.extraP,parts=0;
  var tier=tierOf(lenM),rate=rateOf(r,tier),pc=r[4];
  return{r:r,lenM:lenM,pierces:pierces,parts:parts,tier:tier,rate:rate,pc:pc,cut:lenM*rate,pcost:pierces*pc,total:lenM*rate+pierces*pc};}
 function update(){var c=calc(),m=METALS[st.m],has=c.lenM>0;
- $("desc").textContent=m.name+" · "+fmt(c.r[0])+" мм · "+(st.own?"металл заказчика":"металл исполнителя");
+ $("desc").textContent=m.name+" · "+fmt(c.r[0])+" мм · "+(st.own?"свой металл":"металл исполнителя");
  $("metalRow").hidden=st.own;
- if(!has){$("total").innerHTML="— <small>₽</small>";$("sub").textContent="Загрузите DXF или впишите длину реза — цена появится сразу.";["cutEq","pEq","cutCost","pCost"].forEach(function(id){$(id).textContent="—";});$("next").innerHTML="";$("mTotal").textContent="—";}
+ if(!has){$("total").innerHTML="— <small>₽</small>";$("sub").textContent="Загрузите чертёж или опишите деталь в шаге 03 — цена появится сразу.";["cutEq","pEq","cutCost","pCost"].forEach(function(id){$(id).textContent="—";});$("next").innerHTML="";$("mTotal").textContent="—";}
  else{var tot=Math.round(c.total);$("total").innerHTML=fmt(tot,0)+" <small>₽</small>";$("mTotal").textContent=fmt(tot,0)+" ₽";
   var bits=[fmt(c.lenM,3)+" м реза",fmt(c.pierces,0)+" "+plural(c.pierces,["врезка","врезки","врезок"])];if(c.parts)bits.push(c.parts+" "+plural(c.parts,["деталь","детали","деталей"]));if(!st.own)bits.push("+ металл");
   $("sub").textContent=bits.join(" · ");
@@ -534,7 +607,7 @@ $("priceTabs").addEventListener("click",function(e){var b=e.target.closest("[dat
 $("priceTable").addEventListener("click",function(e){var tr=e.target.closest("tr[data-t]");if(!tr)return;setMetal(st.priceTab,+tr.dataset.t);toast("Выбрано: "+METALS[st.m].name+", "+fmt(st.t)+" мм");});
 
 /* ---------- Смета ---------- */
-function estimateText(){var c=calc(),m=METALS[st.m],L=["Смета на лазерную резку — Метраж","Металл: "+m.name+", "+fmt(c.r[0])+" мм ("+(st.own?"металл заказчика":"металл исполнителя")+")",""];
+function estimateText(){var c=calc(),m=METALS[st.m],L=["Смета на лазерную резку — Метраж","Металл: "+m.name+", "+fmt(c.r[0],1)+" мм"+(rowFor(st.m,st.t).kind==="exact"?"":" (цена рассчитана)")+" ("+(st.own?"свой металл":"металл исполнителя")+")",""];
  st.files.forEach(function(f){if(!f.error)L.push("• "+f.name+" — "+f.qty+" шт: "+fmt(f.mm/1000,3)+" м и "+f.pierces+" врез. на 1 шт");});
  if(st.extraM||st.extraP)L.push("• Дополнительно: "+fmt(st.extraM,3)+" м, "+st.extraP+" врез.");
  L.push("","Общая длина реза: "+fmt(c.lenM,3)+" м (ступень «"+TIERS[c.tier]+"»)","Резка: "+fmt(c.lenM,3)+" м × "+fmt(c.rate)+" ₽ = "+rub(c.cut),"Врезки: "+c.pierces+" × "+fmt(c.pc)+" ₽ = "+rub(c.pcost),"ИТОГО: "+fmt(Math.round(c.total),0)+" ₽"+(st.own?"":" + металл (по запросу)"),"","Расчёт ориентировочный, окончательную цену подтверждает специалист.");return L.join("\n");}
@@ -551,7 +624,7 @@ var dev={on:false,em:0};
 function clone(x){return JSON.parse(JSON.stringify(x));}
 function toFile(ms){return{updated:new Date().toISOString().slice(0,10),columns:["толщина, мм","до 100 м, ₽/м","101–500 м, ₽/м","501–3000 м, ₽/м","свыше 3000 м, ₽/м","врезка, ₽/шт"],metals:ms.map(function(m){return{name:m.name,rows:m.rows.map(function(r){return[r[0],r[1],r[2],r[3],r[5],r[4]];})};})};}
 function fromFile(j){if(!j||!Array.isArray(j.metals))return null;var ms=j.metals.map(function(m){return{name:String(m.name||"Без названия").slice(0,40),rows:(m.rows||[]).map(function(r){return[+r[0],+r[1],+r[2],+r[3],+r[5],+r[4]];}).filter(function(r){return r.length===6&&r.every(function(v){return isFinite(v)&&v>=0;})&&r[0]>0;}).sort(function(a,b){return a[0]-b[0];})};}).filter(function(m){return m.rows.length;});return ms.length?ms:null;}
-function renderFacts(){var all=[];METALS.forEach(function(m){m.rows.forEach(function(r){all.push(r[0]);});});$("factMetals").textContent=METALS.length;$("factMetalsW").textContent=plural(METALS.length,["металл","металла","металлов"]);$("factThick").textContent=fmt(Math.min.apply(null,all))+"–"+fmt(Math.max.apply(null,all))+" мм";}
+function renderFacts(){var all=[];METALS.forEach(function(m){m.rows.forEach(function(r){all.push(r[0]);});});$("factMetals").textContent=METALS.length;$("factMetalsW").textContent=plural(METALS.length,["металл","металла","металлов"]);$("factThick").textContent=fmt(TMIN)+"–"+fmt(TMAX)+" мм";}
 function applyMetals(ms){METALS=ms;if(st.m>=METALS.length)st.m=0;if(st.priceTab>=METALS.length)st.priceTab=st.m;setMetal(st.m);renderFacts();}
 fetch("prices.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(j){var ms=fromFile(j);if(!ms)return;PUBLISHED=ms;
  if(!dev.on||!localStorage.getItem(DRAFT)){applyMetals(clone(ms));if(dev.on)renderEditor();}}).catch(function(){});
@@ -633,7 +706,7 @@ function refreshCost(){if(!dev.on)return;
  var r=row(),tier=tierOf(len*qty),pp=len*rateOf(r,tier)+pier*r[4];
  $("cCmp").innerHTML="Для сравнения: <b>по прайсу сайта</b> ("+esc(METALS[st.m].name)+", "+fmt(r[0])+" мм — как выбрано в калькуляторе выше, ступень «"+TIERS[tier]+"») эта деталь стоит <b>"+rub(pp)+"</b> за 1 шт."+(cost.ownMetal==="1"?"":" Прайс — только резка, без металла: для честного сравнения выберите «металл заказчика».");}
 
-renderMetals();renderFiles();update();renderFacts();
+renderMetals();renderFiles();update();renderFacts();setShape("rect");
 if(sessionStorage.getItem("metrazh-dev")==="1")openDev(false);
 window.__metrazh={parseDxf:parseDxf,addParsed:addParsed,renderFiles:renderFiles,update:update,calc:calc,st:st};
 })();

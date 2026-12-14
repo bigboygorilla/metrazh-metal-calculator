@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0f1215">
-<title>Метраж — лазерная резка металла. Онлайн-расчёт по DXF</title>
-<meta name="description" content="Лазерная резка листового металла по чертежам: сталь, нержавейка, алюминий, медь, латунь, титан. Онлайн-расчёт стоимости по DXF и открытый прайс.">
+<title>Метраж — лазерная резка и металлообработка. Онлайн-расчёт по DXF</title>
+<meta name="description" content="Лазерная резка и металлообработка по чертежам: гибка, трубы и профильные изделия; сталь, нержавейка, алюминий, медь, латунь, титан. Онлайн-расчёт стоимости по DXF и открытый прайс.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a1f'/%3E%3Ctext x='32' y='44' font-family='Arial' font-weight='700' font-size='34' text-anchor='middle' fill='%23111'%3EМ%3C/text%3E%3C/svg%3E">
 <style>
 :root{--ink:#121518;--muted:#5f6670;--paper:#f2f2ef;--line:#e4e7ec;--navy:#121518;--navy2:#23282e;--lime:#ff5a1f;--lime2:#ff7440;--blue:#c2410c;--warn:#a5641a;--r:8px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -229,8 +229,8 @@ h1 em{background:none;color:var(--acc);font-style:normal}
 .num{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--acc-d)}
 
 /* услуги */
-.svc{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #deded9;border-radius:8px;background:#fff;overflow:hidden}
-.svc-i{position:relative;padding:28px 24px 26px;border-left:1px solid #deded9;transition:background .2s}.svc-i:first-child{border-left:0}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border:1px solid #deded9;border-radius:8px;background:#deded9;overflow:hidden}
+.svc-i{position:relative;padding:28px 24px 26px;background:#fff;transition:background .2s}
 .svc-i:hover{background:#fbfaf8}
 .svc-i:after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .35s}.svc-i:hover:after{transform:scaleX(1)}
 .svc-ic{width:44px;height:44px;margin:18px 0 22px;color:var(--ink)}
@@ -347,7 +347,7 @@ footer{margin-top:0;border-top:1px solid #ffffff14;background:#0b0d10;color:#8c9
  .top.open nav{display:flex}nav a{padding:14px 6px;font-size:15px;border-bottom:1px solid #ffffff10;border-radius:0}
  .burger{display:block}.top .btn{display:none}
  .hero{grid-template-columns:1fr;padding-top:48px;padding-bottom:52px}
- .svc{grid-template-columns:1fr 1fr}.svc-i:nth-child(3){border-left:0}.svc-i:nth-child(n+3){border-top:1px solid #deded9}
+ .svc{grid-template-columns:1fr 1fr}
  .pr{grid-template-columns:1fr 1fr}.mats{grid-template-columns:1fr 1fr}
  .tech{grid-template-columns:1fr;gap:32px}.tech-art{aspect-ratio:16/10}
  .proc{grid-template-columns:1fr;gap:24px}.proc:before{left:23px;right:auto;top:0;bottom:0;width:1px;height:auto;background:repeating-linear-gradient(180deg,#c9c9c3 0 6px,transparent 6px 12px)}
@@ -358,7 +358,7 @@ footer{margin-top:0;border-top:1px solid #ffffff14;background:#0b0d10;color:#8c9
 }
 @media(max-width:640px){
  .facts li{min-width:0;padding-right:10px}.facts li+li{padding-left:12px}.facts b{font-size:22px}
- .svc,.pr,.mats,.req{grid-template-columns:1fr}.svc-i{border-left:0!important;border-top:1px solid #deded9}.svc-i:first-child{border-top:0}
+ .svc,.pr,.mats,.req{grid-template-columns:1fr}
  .f2{grid-template-columns:1fr}.form{padding:22px}
  .tag{padding:10px 12px}.tag b{font-size:15px}
  .foot2{grid-template-columns:1fr}
@@ -369,7 +369,7 @@ footer{margin-top:0;border-top:1px solid #ffffff14;background:#0b0d10;color:#8c9
 </head>
 <body>
 <header class="top" id="top"><div class="wrap top-in">
-<a class="brand" href="#"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M3 21V3l9 10 9-10v18"/></svg></span><span>Метраж<small>лазерная резка металла</small></span></a>
+<a class="brand" href="#"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M3 21V3l9 10 9-10v18"/></svg></span><span>Метраж<small>лазерная резка и металлообработка</small></span></a>
 <nav aria-label="Разделы" id="nav"><a href="#services">Услуги</a><a href="#calc-head">Расчёт</a><a href="#materials">Металлы</a><a href="#price">Цены</a><a href="#process">Как работаем</a><a href="#contact">Контакты</a></nav>
 <div class="top-r"><a class="top-phone" data-cfg="phone" hidden></a><a class="btn lime" href="#contact">Оставить заявку</a><button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span></button></div>
 </div></header>
@@ -378,9 +378,9 @@ footer{margin-top:0;border-top:1px solid #ffffff14;background:#0b0d10;color:#8c9
 <div class="hx">
 <section class="hero wrap">
 <div data-rv>
-<span class="eyebrow">Лазерная резка листового металла</span>
+<span class="eyebrow">Лазерная резка и металлообработка</span>
 <h1>Режем металл<br>точно <em>по чертежу.</em></h1>
-<p>Детали из стали, нержавейки, алюминия, меди, латуни и титана — от одной штуки до серии. Стоимость видна сразу: загрузите DXF, и калькулятор посчитает длину реза и врезки по открытому прайсу.</p>
+<p>Резка, гибка, трубы и профиль — от одной детали до серии. Сталь, нержавейка, алюминий, медь, латунь, титан. Стоимость видна сразу: загрузите DXF, и калькулятор посчитает длину реза и врезки по открытому прайсу.</p>
 <div class="hero-cta"><a class="btn lime big" href="#calc-head">Рассчитать стоимость <span class="arr">→</span></a><a class="btn out big" href="#contact">Отправить заявку</a></div>
 <button class="linkbtn" id="demoBtn" type="button">Посмотреть расчёт на примере детали</button>
 <ul class="facts"><li><b id="factMetals">8</b><span id="factMetalsW">металлов</span></li><li><b id="factThick">0,5–30 мм</b>толщина листа</li><li><b>4</b>ступени скидки</li></ul>
@@ -412,12 +412,14 @@ footer{margin-top:0;border-top:1px solid #ffffff14;background:#0b0d10;color:#8c9
 </div>
 
 <section id="services" class="wrap sec">
-<div class="sec-row"><div class="sec-head" data-rv><span class="eyebrow">Услуги</span><h2>Деталь из листа — от чертежа до готовой партии</h2><p>Берём на себя резку, подбор металла и проверку чертежа. Вы получаете детали, готовые к сборке, сварке или покраске.</p></div></div>
+<div class="sec-row"><div class="sec-head" data-rv><span class="eyebrow">Услуги</span><h2>Металлообработка — от чертежа до готовой партии</h2><p>Режем, гнём, работаем с трубой и профилем, подбираем металл и проверяем чертежи. Вы получаете детали, готовые к сборке, сварке или покраске.</p></div></div>
 <div class="svc" data-rv>
 <div class="svc-i"><span class="num">01</span><svg class="svc-ic" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="9" width="34" height="26" rx="1"/><circle cx="14" cy="18" r="3.5"/><circle cx="30" cy="18" r="3.5"/><path d="M14 28h16" stroke="#ff5a1f" stroke-width="2.2"/></svg><h3>Резка по чертежу</h3><p>Детали любой формы: контуры, отверстия, пазы, надписи. Присылайте DXF — режем строго по нему.</p></div>
-<div class="svc-i"><span class="num">02</span><svg class="svc-ic" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 30l18-10 18 10-18 10z"/><path d="M4 24l18-10 18 10" opacity=".55"/><path d="M4 18L22 8l18 10" stroke="#ff5a1f" stroke-width="2.2"/></svg><h3>Металл заказчика</h3><p>Привезите свой лист — заплатите только за резку. Цена в калькуляторе так и считается.</p></div>
-<div class="svc-i"><span class="num">03</span><svg class="svc-ic" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="12" width="32" height="22" rx="1"/><path d="M6 18h32M12 12V8h20v4"/><path d="M17 26h10" stroke="#ff5a1f" stroke-width="2.2"/></svg><h3>Металл под заказ</h3><p>Нет своего металла — подберём и купим нужный лист нужной толщины. Стоимость металла назовём отдельно.</p></div>
-<div class="svc-i"><span class="num">04</span><svg class="svc-ic" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 36V8h20l8 8v20z"/><path d="M28 8v8h8"/><path d="M14 24h16M14 30h10" stroke="#ff5a1f" stroke-width="2.2"/></svg><h3>Помощь с чертежом</h3><p>Простую деталь посчитаем по размерам. Для сложной поможем подготовить чертёж к резке.</p></div>
+<div class="svc-i"><span class="num">02</span><svg class="svc-ic" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 34h18l12-20"/><path d="M6 28h15l10-17" opacity=".55"/><path d="M30 8l6 6" stroke="#ff5a1f" stroke-width="2.2"/></svg><h3>Гибка металла</h3><p>Гнём листовые детали на листогибочном оборудовании: уголки, короба, кронштейны, корпуса. Можно сразу после резки — одним заказом.</p></div>
+<div class="svc-i"><span class="num">03</span><svg class="svc-ic" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="14" width="26" height="16" rx="1"/><path d="M32 14l6-4v16l-6 4"/><path d="M6 14l6-4h26" opacity=".55"/><path d="M14 22h10" stroke="#ff5a1f" stroke-width="2.2"/></svg><h3>Трубы и профильные изделия</h3><p>Работаем с профильной и круглой трубой: резка в размер и изделия из профиля по чертежу.</p></div>
+<div class="svc-i"><span class="num">04</span><svg class="svc-ic" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 30l18-10 18 10-18 10z"/><path d="M4 24l18-10 18 10" opacity=".55"/><path d="M4 18L22 8l18 10" stroke="#ff5a1f" stroke-width="2.2"/></svg><h3>Металл заказчика</h3><p>Привезите свой лист — заплатите только за резку. Цена в калькуляторе так и считается.</p></div>
+<div class="svc-i"><span class="num">05</span><svg class="svc-ic" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="6" y="12" width="32" height="22" rx="1"/><path d="M6 18h32M12 12V8h20v4"/><path d="M17 26h10" stroke="#ff5a1f" stroke-width="2.2"/></svg><h3>Металл под заказ</h3><p>Нет своего металла — подберём и купим нужный лист нужной толщины. Стоимость металла назовём отдельно.</p></div>
+<div class="svc-i"><span class="num">06</span><svg class="svc-ic" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 36V8h20l8 8v20z"/><path d="M28 8v8h8"/><path d="M14 24h16M14 30h10" stroke="#ff5a1f" stroke-width="2.2"/></svg><h3>Помощь с чертежом</h3><p>Простую деталь посчитаем по размерам. Для сложной поможем подготовить чертёж к резке.</p></div>
 </div>
 </section>
 
@@ -679,12 +681,12 @@ footer{margin-top:0;border-top:1px solid #ffffff14;background:#0b0d10;color:#8c9
 <form class="form" id="leadForm" novalidate data-rv>
 <h3>Заявка на резку</h3>
 <p>Заполните пару полей — остальное уточним сами.</p>
-<div class="f2"><label class="fi">Имя<input id="lName" autocomplete="name" maxlength="80"></label><label class="fi">Телефон или e-mail<input id="lContact" autocomplete="tel" maxlength="120"></label></div>
+<label class="fi">Имя<input id="lName" autocomplete="name" maxlength="80"></label><div class="f2"><label class="fi">Телефон<input id="lPhone" type="tel" autocomplete="tel" maxlength="40"></label><label class="fi">E-mail<input id="lEmail" type="email" autocomplete="email" maxlength="120"></label></div>
 <label class="fi">Что нужно сделать<textarea id="lMsg" maxlength="2000" placeholder="Например: 40 фланцев из стали 4 мм, металл наш, нужно к пятнице"></textarea></label>
 <label class="fchk"><input type="checkbox" id="lCalc" checked><span>Приложить смету из калькулятора<small id="lCalcInfo">Смета пока пустая — посчитайте деталь выше.</small></span></label>
 <button class="btn lime big" type="submit">Отправить заявку <span class="arr">→</span></button>
 <div class="ferr" id="lErr" role="status"></div>
-<p class="fsmall">Сам чертёж DXF прикрепите к письму или сообщению, которое откроется после нажатия.</p>
+<p class="fsmall" id="lNote">Укажите e-mail — пришлём на него подтверждение заявки. Чертёж DXF можно будет прислать ответным письмом.</p>
 </form>
 </div>
 </section>
@@ -692,12 +694,12 @@ footer{margin-top:0;border-top:1px solid #ffffff14;background:#0b0d10;color:#8c9
 
 <footer>
 <div class="wrap foot2">
-<div><a class="brand" href="#"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M3 21V3l9 10 9-10v18"/></svg></span><span>Метраж<small>лазерная резка металла</small></span></a>
-<p>Лазерная резка листового металла по чертежам заказчика. Онлайн-расчёт по DXF и открытый прайс.</p><p class="req-line" id="reqLine" hidden></p></div>
+<div><a class="brand" href="#"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="square" aria-hidden="true"><path d="M3 21V3l9 10 9-10v18"/></svg></span><span>Метраж<small>лазерная резка и металлообработка</small></span></a>
+<p>Лазерная резка, гибка металла, трубы и профильные изделия по чертежам заказчика. Онлайн-расчёт резки по DXF и открытый прайс.</p><p class="req-line" id="reqLine" hidden></p></div>
 <div><h4>Разделы</h4><a href="#services">Услуги</a><a href="#calc-head">Онлайн-расчёт</a><a href="#materials">Металлы</a><a href="#price">Цены</a><a href="#files">Требования к файлам</a></div>
 <div id="footCts"><h4>Связь</h4><a href="#contact">Оставить заявку</a></div>
 </div>
-<div class="wrap foot"><span>© <span id="year">2026</span> Метраж · лазерная резка металла</span><span>Расчёт на сайте ориентировочный; окончательную цену подтверждает специалист.</span><button class="devbtn" id="devBtn" type="button">Режим разработчика</button></div>
+<div class="wrap foot"><span>© <span id="year">2026</span> Метраж · лазерная резка и металлообработка</span><span>Расчёт на сайте ориентировочный; окончательную цену подтверждает специалист.</span><button class="devbtn" id="devBtn" type="button">Режим разработчика</button></div>
 </footer>
 
 <dialog class="pwd" id="pwdDlg"><form id="pwdForm" method="dialog"><h3>Режим разработчика</h3><p>Введите пароль, чтобы менять цены.</p><input id="pwdInput" type="password" autocomplete="current-password" aria-label="Пароль"><div class="err" id="pwdErr"></div><div class="row"><button class="btn ghost sm" type="button" id="pwdCancel">Отмена</button><button class="btn dark sm" type="submit">Войти</button></div></form></dialog>
@@ -1057,15 +1059,19 @@ window.__metrazh={parseDxf:parseDxf,addParsed:addParsed,renderFiles:renderFiles,
 <script>
 /* ===== Данные компании. Пустое поле на сайте не показывается. ===== */
 var SITE={
- phone:"",          /* например "+7 900 000-00-00" */
+ phone:"+7 999 172-75-79",
+ phoneInHeader:false, /* true — показать телефон и в шапке сайта */
  phoneNote:"",      /* например "пн–пт 9:00–18:00" */
- email:"",          /* сюда приходят заявки с сайта */
+ email:"perspektivamklist@mail.ru", /* сюда приходят заявки с сайта */
  telegram:"",       /* имя без @ */
  whatsapp:"",       /* номер только цифрами: 79000000000 */
  address:"",        /* адрес производства */
  hours:"",          /* часы работы */
  legal:"",          /* реквизиты: ООО/ИП, ИНН, ОГРН */
- specs:[]           /* оборудование: [["Станок","…"],["Мощность","… кВт"],["Рабочее поле","1500 × 3000 мм"]] */
+ specs:[],
+ /* Автоматические письма через EmailJS (emailjs.com). Пока пусто — форма открывает почтовую программу клиента.
+    tplOwner — письмо вам с заявкой; tplClient — письмо клиенту (в шаблоне EmailJS «To Email» = {{to_email}}). */
+ emailjs:{publicKey:"",service:"",tplOwner:"",tplClient:""}           /* оборудование: [["Станок","…"],["Мощность","… кВт"],["Рабочее поле","1500 × 3000 мм"]] */
 };
 (function(){
 "use strict";
@@ -1087,7 +1093,7 @@ $("cts").innerHTML=rows.map(function(r){var ext=r[2]&&r[2].indexOf("http")===0?'
 if(!rows.length)$("cts").innerHTML='<div class="todo"><span>Что указать в заявке</span></div>'+[["01","Металл и толщину"],["02","Количество деталей"],["03","Свой металл или наш"],["04","Когда нужны детали"]].map(function(r){return'<div class="todo">'+r[1]+'<b>'+r[0]+'</b></div>'}).join("");
 $("footCts").innerHTML+=rows.filter(function(r){return r[2]}).map(function(r){return'<a href="'+esc(r[2])+'">'+esc(r[1])+'</a>'}).join("");
 var tp=d.querySelector('[data-cfg="phone"]');
-if(SITE.phone){tp.href="tel:+"+digits(SITE.phone);tp.innerHTML=esc(SITE.phone)+(SITE.phoneNote?"<small>"+esc(SITE.phoneNote)+"</small>":"");tp.hidden=false}
+if(SITE.phone&&SITE.phoneInHeader){tp.href="tel:+"+digits(SITE.phone);tp.innerHTML=esc(SITE.phone)+(SITE.phoneNote?"<small>"+esc(SITE.phoneNote)+"</small>":"");tp.hidden=false}
 if(SITE.legal){$("reqLine").textContent=SITE.legal;$("reqLine").hidden=false}
 if(SITE.specs.length){$("spec").innerHTML=SITE.specs.map(function(s){return"<div><span>"+esc(s[0])+"</span><b>"+esc(s[1])+"</b></div>"}).join("");$("spec").hidden=false}
 $("year").textContent=new Date().getFullYear();
@@ -1123,26 +1129,37 @@ fetch("prices.json",{cache:"no-store"}).then(function(r){return r.json()}).then(
 /* заявка */
 function smeta(){
  var t=$("total").textContent.trim();
- if(!t||t==="—")return"";
+ if(!/\d/.test(t))return"";
  var names=[].map.call(d.querySelectorAll("#fileList .file:not(.bad)"),function(f){var q=f.querySelector("input");return"• "+f.querySelector(".finfo b").textContent+(q?" — "+q.value+" шт":"")});
  return["Смета с сайта:",$("desc").textContent.trim(),names.join("\n"),"Итого: "+t,$("sub").textContent.trim()].filter(Boolean).join("\n");
 }
 function calcInfo(){var s=smeta();$("lCalcInfo").textContent=s?"Итого по калькулятору: "+$("total").textContent.trim():"Смета пока пустая — посчитайте деталь выше."}
 new MutationObserver(calcInfo).observe($("total"),{childList:true,characterData:true,subtree:true});calcInfo();
+var EJ=SITE.emailjs||{},EJon=!!(EJ.publicKey&&EJ.service&&EJ.tplOwner);
+function ejSend(tpl,params){return fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({service_id:EJ.service,template_id:tpl,user_id:EJ.publicKey,template_params:params})}).then(function(r){if(!r.ok)throw new Error(r.status)})}
 $("leadForm").addEventListener("submit",function(e){
  e.preventDefault();
- var name=$("lName").value.trim(),c=$("lContact").value.trim(),msg=$("lMsg").value.trim(),err=$("lErr");
- if(!c){err.textContent="Укажите телефон или e-mail, чтобы мы могли ответить.";$("lContact").focus();return}
- var body=["Заявка на лазерную резку","Имя: "+(name||"—"),"Контакт: "+c,msg?"\n"+msg:"",$("lCalc").checked?"\n"+smeta():""].filter(Boolean).join("\n");
+ var name=$("lName").value.trim(),ph=$("lPhone").value.trim(),em=$("lEmail").value.trim(),msg=$("lMsg").value.trim(),err=$("lErr"),btn=this.querySelector('button[type="submit"]');
+ if(!ph&&!em){err.textContent="Укажите телефон или e-mail, чтобы мы могли ответить.";$("lPhone").focus();return}
+ if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){err.textContent="Проверьте e-mail — похоже, в нём опечатка.";$("lEmail").focus();return}
+ var sm=$("lCalc").checked?smeta():"";
+ var body=["Заявка с сайта","Имя: "+(name||"—"),"Телефон: "+(ph||"—"),"E-mail: "+(em||"—"),msg?"\n"+msg:"",sm?"\n"+sm:""].filter(Boolean).join("\n");
  err.textContent="";
- if(SITE.email){location.href="mailto:"+SITE.email+"?subject="+encodeURIComponent("Заявка на резку"+(name?" — "+name:""))+"&body="+encodeURIComponent(body);return}
+ if(EJon){
+  var prm={name:name||"—",phone:ph||"—",email:em||"—",message:msg||"—",smeta:sm||"—",reply_to:em||SITE.email,to_email:em,site_email:SITE.email,site_phone:SITE.phone,text:body};
+  btn.disabled=true;err.textContent="Отправляем…";
+  ejSend(EJ.tplOwner,prm).then(function(){return em&&EJ.tplClient?ejSend(EJ.tplClient,prm):null}).then(function(){
+   err.textContent=em&&EJ.tplClient?"Заявка отправлена! Подтверждение придёт на "+em+".":"Заявка отправлена! Мы свяжемся с вами.";
+   $("leadForm").reset();calcInfo();
+  },function(){err.textContent="Не получилось отправить. Позвоните нам: "+SITE.phone+" или напишите на "+SITE.email+"."}).then(function(){btn.disabled=false});
+  return;
+ }
+ if(SITE.email){location.href="mailto:"+SITE.email+"?subject="+encodeURIComponent("Заявка с сайта"+(name?" — "+name:""))+"&body="+encodeURIComponent(body);return}
  if(SITE.whatsapp){window.open("https://wa.me/"+digits(SITE.whatsapp)+"?text="+encodeURIComponent(body),"_blank","noopener");return}
  var copy=navigator.clipboard?navigator.clipboard.writeText(body):Promise.reject();
- copy.then(function(){
-  if(SITE.telegram){err.textContent="Текст заявки скопирован — вставьте его в чат.";window.open("https://t.me/"+SITE.telegram,"_blank","noopener")}
-  else err.textContent="Текст заявки скопирован. Контакты для отправки скоро появятся на сайте.";
- },function(){err.textContent="Не удалось скопировать текст заявки."});
+ copy.then(function(){err.textContent="Текст заявки скопирован."},function(){err.textContent="Не удалось скопировать текст заявки."});
 });
+if(!EJon&&SITE.email)$("lNote").textContent="После нажатия откроется ваша почта с готовым письмом — останется нажать «Отправить». Чертёж DXF можно приложить к этому письму.";
 
 /* плавное появление */
 var rv=d.querySelectorAll("[data-rv]");

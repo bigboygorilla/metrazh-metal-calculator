@@ -548,11 +548,11 @@ footer{margin-top:0;border-top:1px solid #ffffff14;background:#0b0d10;color:#8c9
 </div>
 <p class="tub-hint">90° — обычный прямой рез. 45° — рез «на ус», как в углах рамы. Подойдёт любой угол от 15° до 90°.</p>
 <div class="lbl">Отверстия и вырезы</div>
-<p class="tub-hint" style="margin-top:0">Круглые отверстия, пазы-«тире» и прямоугольные окна — с любой стороны трубы. Одинаковые вырезы встают в ряд вдоль трубы, как пунктир. «Насквозь» — такой же вырез и в противоположной стенке.</p>
+<p class="tub-hint" style="margin-top:0">Круги, пазы-«тире», прямоугольные окна, звёзды и сердечки — с любой стороны трубы. Одинаковые вырезы встают в ряд вдоль трубы, как пунктир. «Насквозь» — такой же вырез и в противоположной стенке.</p>
 <div id="tHoles"></div>
 <div class="hadd"><button class="btn ghost sm" id="tHoleAdd" type="button">＋ Добавить отверстия</button><label class="btn ghost sm tdxf">Загрузить развёртку DXF<input class="sr" id="tDxfIn" type="file" accept=".dxf"></label></div>
 <div id="tDxf"></div>
-<p class="tub-hint">Сложный рисунок, надписи, фигурные вырезы — начертите развёртку (трубу, «раскатанную» в плоский лист) и загрузите DXF. Длину реза и врезки калькулятор возьмёт из чертежа и добавит к каждой детали.</p>
+<p class="tub-hint">Лазер режет любую форму. Свой рисунок, надписи, любые фигуры — начертите развёртку (трубу, «раскатанную» в плоский лист) и загрузите DXF. Длину реза и врезки калькулятор возьмёт из чертежа и добавит к каждой детали.</p>
 <div class="tview"><div id="tPrev" aria-hidden="true"></div><div class="sinfo"><b id="tInfo">—</b><span id="tErr" class="warn"></span></div></div>
 </div>
 
@@ -1137,13 +1137,26 @@ function refreshCost(){if(!dev.on)return;
 var tb={shape:"round",m:0,own:true,ready:false,holes:[],dxf:null},STICK=6000,KERF=3,GMIN=15;
 var DENS=[["нерж",7.9],["алюм",2.7],["дюрал",2.8],["латун",8.5],["медь",8.93],["титан",4.5],["бронз",8.8]];
 var SIDES=[["top","Верх"],["right","Правый бок"],["bottom","Низ"],["left","Левый бок"]],OPP={top:"bottom",bottom:"top",left:"right",right:"left"},SIDX={top:0,right:1,bottom:2,left:3};
-var HSH=[["circle","Круг"],["slot","Паз (тире)"],["rect","Прямоугольник"]];
+var HSH=[["circle","Круг"],["slot","Паз (тире)"],["rect","Прямоугольник"],["star","Звезда"],["heart","Сердце"]];
+/* сердце: x=16sin³t, y=13cos t−5cos2t−2cos3t−cos4t (ширина 32, высота ≈29); длина контура при ширине 1 мм */
+function heartPt(t){var s=Math.sin(t);return[16*s*s*s,13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)];}
+var HEART1=(function(){var L=0,p=heartPt(0),i,q;for(i=1;i<=400;i++){q=heartPt(2*Math.PI*i/400);L+=Math.hypot(q[0]-p[0],q[1]-p[1]);p=q;}return L/32;})();
+var STAR_R=0.382,STAR1=10*Math.sqrt(0.25+0.25*STAR_R*STAR_R-0.5*STAR_R*Math.cos(Math.PI/5));
 function densOf(name){name=String(name).toLowerCase();for(var i=0;i<DENS.length;i++)if(name.indexOf(DENS[i][0])>=0)return DENS[i][1];return 7.85;}
 function ellP(a,b){return Math.PI*(3*(a+b)-Math.sqrt((3*a+b)*(a+3*b)));}
 function cot(g){return g>=89.99?0:1/Math.tan(g*Math.PI/180);}
 /* размеры выреза: ax — вдоль трубы, cr — поперёк, mm — длина контура */
-function hsz(h){var a=num(h.a),b=num(h.b);if(h.shape==="circle")return{ax:a,cr:a,mm:Math.PI*a};var L=Math.max(a,b),W=Math.min(a,b),mm=h.shape==="slot"?2*(L-W)+Math.PI*W:2*(L+W);return h.dir==="along"?{ax:L,cr:W,mm:mm}:{ax:W,cr:L,mm:mm};}
-function hName(h){var a=fmt(num(h.a),1),b=fmt(num(h.b),1),d=h.dir==="along"?"вдоль":"поперёк";return h.shape==="circle"?"отв. Ø"+a+" мм":(h.shape==="slot"?"паз ":"окно ")+a+"×"+b+" мм "+d;}
+function hsz(h){var a=num(h.a),b=num(h.b);if(h.shape==="circle")return{ax:a,cr:a,mm:Math.PI*a};
+ if(h.shape==="star")return{ax:a,cr:a,mm:STAR1*a};if(h.shape==="heart")return{ax:a,cr:a*29/32,mm:HEART1*a};
+ var L=Math.max(a,b),W=Math.min(a,b),mm=h.shape==="slot"?2*(L-W)+Math.PI*W:2*(L+W);return h.dir==="along"?{ax:L,cr:W,mm:mm}:{ax:W,cr:L,mm:mm};}
+function oneSize(h){return h.shape==="circle"||h.shape==="star"||h.shape==="heart";}
+function hName(h){var a=fmt(num(h.a),1),b=fmt(num(h.b),1),d=h.dir==="along"?"вдоль":"поперёк";return h.shape==="circle"?"отв. Ø"+a+" мм":h.shape==="star"?"звезда "+a+" мм":h.shape==="heart"?"сердце "+a+" мм":(h.shape==="slot"?"паз ":"окно ")+a+"×"+b+" мм "+d;}
+/* одна фигура в рисунке: w — по длине трубы, hh — поперёк, в пикселях */
+function drawHole(h,cx,cy,w,hh,cl){var i,pts=[];
+ if(h.shape==="circle")return'<circle class="'+cl+'" cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(Math.min(w,hh)/2).toFixed(1)+'"/>';
+ if(h.shape==="star"){var R=Math.min(w,hh)/2;for(i=0;i<10;i++){var r=i%2?R*STAR_R:R,a=-Math.PI/2+i*Math.PI/5;pts.push((cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1));}return'<polygon class="'+cl+'" points="'+pts.join(" ")+'"/>';}
+ if(h.shape==="heart"){var k=Math.min(w/32,hh/29);for(i=0;i<48;i++){var q=heartPt(2*Math.PI*i/48);pts.push((cx+q[0]*k).toFixed(1)+","+(cy-(q[1]+2.5)*k).toFixed(1));}return'<polygon class="'+cl+'" points="'+pts.join(" ")+'"/>';}
+ return'<rect class="'+cl+'" x="'+(cx-w/2).toFixed(1)+'" y="'+(cy-hh/2).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="'+(h.shape==="slot"?(Math.min(w,hh)/2).toFixed(1):0)+'"/>';}
 function faces(t){var R=t.D/2;return tb.shape==="round"?[Math.PI*R/2,Math.PI*R/2,Math.PI*R/2,Math.PI*R/2]:[t.W,t.H,t.W,t.H];}
 function tubeData(){var D=num($("tD").value),A=num($("tA").value),B=num($("tB").value),s=num($("tS").value),L=num($("tL").value),
  Q=Math.max(1,Math.floor(num($("tQ").value))||1),g1=num($("tG1").value)||90,g2=num($("tG2").value)||90,err="";
@@ -1158,13 +1171,13 @@ function tubeData(){var D=num($("tD").value),A=num($("tA").value),B=num($("tB").
  else if(L<=H*(cot(g1)+cot(g2))+1)err="Деталь слишком короткая для таких углов.";
  if(!err){var fw=faces(t),use=L-H*(cot(g1)+cot(g2))-10;
   for(var i=0;i<tb.holes.length;i++){var h=tb.holes[i],n=Math.floor(num(h.n)),z=hsz(h),nm="Вырезы №"+(i+1)+": ";if(!n)continue;
-   if(!num(h.a)||(h.shape!=="circle"&&!num(h.b))){err=nm+"укажите размер.";break;}
+   if(!num(h.a)||(!oneSize(h)&&!num(h.b))){err=nm+"укажите размер.";break;}
    var lim=tb.shape==="round"?D*0.8:fw[SIDX[h.side]]-2*s-2;
    if(z.cr>lim){err=nm+"не помещаются поперёк стороны «"+SIDES[SIDX[h.side]][1]+"» — максимум "+fmt(Math.max(0,lim),1)+" мм.";break;}
    if(n*(z.ax+3)>use){err=nm+"столько не помещается по длине детали.";break;}}}
  t.err=err;return t;}
 function cutLen(t,g){var k=1/Math.sin(g*Math.PI/180);return tb.shape==="round"?ellP(t.D/2*k,t.D/2):2*t.W+2*t.H*k;}
-function holeTot(){var mm=0,pc=0,cnt=0;tb.holes.forEach(function(h){var n=Math.floor(num(h.n)),w=h.thru?2:1;if(!n)return;mm+=n*w*hsz(h).mm;pc+=n*w;cnt+=n*w;});if(tb.dxf){mm+=tb.dxf.mm;pc+=tb.dxf.pierces;}return{mm:mm,pc:pc,cnt:cnt};}
+function holeTot(){var mm=0,pc=0,cnt=0;tb.holes.forEach(function(h){var n=Math.floor(num(h.n)),w=h.thru?2:1;if(!n)return;mm+=n*w*hsz(h).mm;pc+=n*w;cnt+=n*w;});if(tb.dxf){var w=tb.dxfThru?2:1;mm+=tb.dxf.mm*w;pc+=tb.dxf.pierces*w;}return{mm:mm,pc:pc,cnt:cnt};}
 function tubeCalc(){var t=tubeData();if(t.err)return{t:t};
  var per=Math.floor((STICK+KERF)/(t.L+KERF)),sticks=per>=1?Math.ceil(t.Q/per):t.Q,straight=t.g1>=89.99&&t.g2>=89.99;
  /* прямые торцы: один рез разделяет две детали; под углом каждый торец режется отдельно */
@@ -1175,43 +1188,55 @@ function tubeCalc(){var t=tubeData();if(t.err)return{t:t};
   needM:(t.Q*(t.L+KERF))/1000,sticks:sticks,per:per,kg:kg};}
 function tubeName(t){return tb.shape==="round"?"Труба Ø"+fmt(t.D,1)+"×"+fmt(t.s,1)+" мм":"Профиль "+fmt(t.W,1)+"×"+fmt(t.H,1)+"×"+fmt(t.s,1)+" мм";}
 /* Рисунок: развёртка трубы (труба, разрезанная по верху и раскатанная) + сечение. Вдоль — по длине, поперёк — стороны Верх/Правый бок/Низ/Левый бок. */
-function tubeSvg(t){var fw=faces(t),P=fw[0]+fw[1]+fw[2]+fw[3],R=t.D/2,c1=cot(t.g1),c2=cot(t.g2),X0=78,PW=520,TOP=20,i,
- s0=Math.min(PW/t.L,230/P),sx=s0,sy=P*s0<120?120/P:s0,HP=P*sy,VW=X0+PW+110,VH=TOP+HP+30,
+/* Рисунок: вверху труба сбоку (смотрим на правый бок), ниже развёртка (труба, разрезанная по верху и раскатанная) и сечение. */
+function tubeSvg(t){var fw=faces(t),P=fw[0]+fw[1]+fw[2]+fw[3],R=t.D/2,c1=cot(t.g1),c2=cot(t.g2),X0=78,PW=520,i,
+ s0=Math.min(PW/t.L,230/P),sx=s0,sy=P*s0<120?120/P:s0,HP=P*sy,
+ sh=Math.max(34,Math.min(90,t.H*sx)),syS=sh/t.H,STOP=26,TOP=STOP+sh+44,VW=X0+PW+110,VH=TOP+HP+30,
  off=function(u,c){if(!c)return 0;if(tb.shape==="round")return R*(1-Math.cos(u/R))*c;var W=t.W,H=t.H;return u<=W?0:u<=W+H?(u-W)*c:u<=2*W+H?H*c:(P-u)*c;},
  us=[];if(tb.shape==="round"){for(i=0;i<=48;i++)us.push(P*i/48);}else us=[0,t.W,t.W+t.H,2*t.W+t.H,P];
  var X=function(mm){return X0+mm*sx;},Y=function(u){return TOP+u*sy;},pts=[];
+ /* ---- вид сбоку ---- */
+ var HH=t.H,a0=HH*c1+5,a1=t.L-HH*c2-5,YS=function(v){return STOP+v*syS;};
+ var o='<svg viewBox="0 0 '+VW+' '+VH.toFixed(0)+'"><text x="'+X0+'" y="'+(STOP-9)+'">Вид сбоку — смотрим на правый бок</text>';
+ o+='<polygon class="o" points="'+[X(0)+","+YS(0),X(t.L)+","+YS(0),X(t.L-HH*c2)+","+YS(HH),X(HH*c1)+","+YS(HH)].join(" ")+'"/>';
+ if(tb.shape==="round")o+='<line class="fl" x1="'+X(HH*c1/2)+'" y1="'+YS(HH/2)+'" x2="'+X(t.L-HH*c2/2)+'" y2="'+YS(HH/2)+'"/>';
+ var groups={top:[],right:[],bottom:[],left:[]};tb.holes.forEach(function(h){var n=Math.floor(num(h.n));if(!n||!num(h.a))return;groups[h.side].push({h:h,op:false});if(h.thru)groups[OPP[h.side]].push({h:h,op:true});});
+ var row=function(h,fn){var n=Math.min(Math.floor(num(h.n)),80);for(var q=0;q<n;q++)fn(X(a0+(a1-a0)*(q+0.5)/n),(a1-a0)/n*sx);};
+ /* правый бок — видно целиком (и сквозные с левого); вырезы только в левом боку — пунктиром сквозь трубу */
+ ["right","left"].forEach(function(sd){var list=groups[sd].filter(function(it){return sd==="right"||(!it.op&&!it.h.thru);});list.forEach(function(it,k){var z=hsz(it.h),cy=YS(HH*(k+0.5)/list.length),hh=Math.max(2.5,Math.min(z.cr*syS,sh/list.length*0.85));
+  row(it.h,function(cx,step){o+=drawHole(it.h,cx,cy,Math.max(2.5,Math.min(z.ax*syS,step*0.8)),hh,sd==="right"?"h":"h2");});});});
+ /* верх и низ — сбоку видны как вырезы на кромке */
+ ["top","bottom"].forEach(function(sd){groups[sd].forEach(function(it){var z=hsz(it.h),d=Math.min(4,sh*0.12);
+  row(it.h,function(cx,step){var w=Math.max(2.5,Math.min(z.ax*syS,step*0.8));o+='<rect class="h" x="'+(cx-w/2).toFixed(1)+'" y="'+(sd==="top"?YS(0)-0.5:YS(HH)-d+0.5).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+d.toFixed(1)+'"/>';});});});
+ o+='<text x="'+(X0-8)+'" y="'+(YS(HH/2)+4).toFixed(1)+'" text-anchor="end">Сбоку</text>';
+ /* ---- развёртка ---- */
  us.forEach(function(u){pts.push(X(off(u,c1)).toFixed(1)+","+Y(u).toFixed(1));});
  us.slice().reverse().forEach(function(u){pts.push(X(t.L-off(u,c2)).toFixed(1)+","+Y(u).toFixed(1));});
- var o='<svg viewBox="0 0 '+VW+' '+VH.toFixed(0)+'"><polygon class="o" points="'+pts.join(" ")+'"/>',acc=0;
+ o+='<text x="'+X0+'" y="'+(TOP-9)+'">Развёртка — трубу разрезали по верху и раскатали</text><polygon class="o" points="'+pts.join(" ")+'"/>';var acc=0;
  for(i=0;i<4;i++){if(i)o+='<line class="fl" x1="'+X(off(acc,c1)).toFixed(1)+'" y1="'+Y(acc).toFixed(1)+'" x2="'+X(t.L-off(acc,c2)).toFixed(1)+'" y2="'+Y(acc).toFixed(1)+'"/>';
   o+='<text x="'+(X0-8)+'" y="'+(Y(acc+fw[i]/2)+4).toFixed(1)+'" text-anchor="end">'+SIDES[i][1]+'</text>';acc+=fw[i];}
- /* вырезы: группы на одной стороне делят её по высоте */
- var onFace=[[],[],[],[]];tb.holes.forEach(function(h,gi){var n=Math.floor(num(h.n));if(!n||!num(h.a))return;onFace[SIDX[h.side]].push({h:h,op:false});if(h.thru)onFace[SIDX[OPP[h.side]]].push({h:h,op:true});});
- var fy=[0,fw[0],fw[0]+fw[1],fw[0]+fw[1]+fw[2]],HH=t.H,a0=HH*c1+5,a1=t.L-HH*c2-5;
- onFace.forEach(function(list,fi){list.forEach(function(it,k){var h=it.h,z=hsz(h),n=Math.min(Math.floor(num(h.n)),80),cy=Y(fy[fi]+fw[fi]*(k+0.5)/list.length),
-  step=(a1-a0)/n*sx,w=Math.max(2.5,Math.min(z.ax*sy,step*0.8)),hh=Math.max(2.5,Math.min(z.cr*sy,fw[fi]*sy/list.length*0.85)),cl=it.op?"h2":"h";
-  for(var q=0;q<n;q++){var cx=X(a0+(a1-a0)*(q+0.5)/n);
-   if(h.shape==="circle"){var rr=Math.min(w,hh)/2;o+='<circle class="'+cl+'" cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+rr.toFixed(1)+'"/>';}
-   else o+='<rect class="'+cl+'" x="'+(cx-w/2).toFixed(1)+'" y="'+(cy-hh/2).toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="'+(h.shape==="slot"?(Math.min(w,hh)/2).toFixed(1):0)+'"/>';}});});
- /* сечение справа, оранжевая метка — «верх» */
+ var fy=[0,fw[0],fw[0]+fw[1],fw[0]+fw[1]+fw[2]];
+ SIDES.forEach(function(sd,fi){var list=groups[sd[0]];list.forEach(function(it,k){var h=it.h,z=hsz(h),cy=Y(fy[fi]+fw[fi]*(k+0.5)/list.length),hh=Math.max(2.5,Math.min(z.cr*sy,fw[fi]*sy/list.length*0.85));
+  row(h,function(cx,step){o+=drawHole(h,cx,cy,Math.max(2.5,Math.min(z.ax*sy,step*0.8)),hh,it.op?"h2":"h");});});});
+ /* сечение справа, оранжевая метка — «верх», стрелка — откуда смотрим сбоку */
  var cs=Math.min(80,HP-10),sc=cs/Math.max(t.W,t.H),cx0=X0+PW+58,cy0=TOP+HP/2,w2=t.W*sc,h2=t.H*sc,ws=Math.max(1.5,t.s*sc);
  if(tb.shape==="round")o+='<circle class="o" cx="'+cx0+'" cy="'+cy0+'" r="'+(w2/2)+'"/><circle class="h" cx="'+cx0+'" cy="'+cy0+'" r="'+Math.max(1,w2/2-ws)+'"/>';
  else o+='<rect class="o" x="'+(cx0-w2/2)+'" y="'+(cy0-h2/2)+'" width="'+w2+'" height="'+h2+'"/><rect class="h" x="'+(cx0-w2/2+ws)+'" y="'+(cy0-h2/2+ws)+'" width="'+Math.max(1,w2-2*ws)+'" height="'+Math.max(1,h2-2*ws)+'"/>';
  o+='<path class="tp" d="M'+(cx0-5)+' '+(cy0-h2/2-10)+'h10l-5 6z"/><text x="'+cx0+'" y="'+(cy0-h2/2-14)+'" text-anchor="middle">верх</text><text x="'+cx0+'" y="'+(cy0+h2/2+16)+'" text-anchor="middle" class="t2">сечение</text>';
- o+='<text x="'+X0+'" y="'+(VH-8)+'">Развёртка детали · длина '+fmt(t.L,0)+' мм</text><text x="'+(X0+PW)+'" y="'+(VH-8)+'" text-anchor="end" class="t2">пунктир — вырез в противоположной стенке</text></svg>';
+ o+='<text x="'+X0+'" y="'+(VH-8)+'">Длина детали '+fmt(t.L,0)+' мм</text><text x="'+(X0+PW)+'" y="'+(VH-8)+'" text-anchor="end" class="t2">пунктир — вырез в противоположной стенке</text></svg>';
  return o;}
 function renderTubeMetals(){if(tb.m>=METALS.length)tb.m=0;$("tMetals").innerHTML=METALS.map(function(m,i){return'<button type="button" class="chip'+(i===tb.m?" on":"")+'" data-i="'+i+'" aria-pressed="'+(i===tb.m)+'">'+esc(m.name)+'</button>';}).join("");}
 function opts(list,v){return list.map(function(x){return'<option value="'+x[0]+'"'+(x[0]===v?" selected":"")+'>'+x[1]+'</option>';}).join("");}
-function renderHoles(){$("tHoles").innerHTML=tb.holes.length?tb.holes.map(function(h,i){var c=h.shape==="circle";
+function renderHoles(){$("tHoles").innerHTML=tb.holes.length?tb.holes.map(function(h,i){var c=oneSize(h);
  return'<div class="hrow" data-h="'+i+'"><span class="hn">Вырезы №'+(i+1)+'</span><button class="x" type="button" data-hdel aria-label="Убрать вырезы">×</button>'+
  '<label class="cf">Форма<select data-k="shape">'+opts(HSH,h.shape)+'</select></label>'+
- '<label class="cf">'+(c?"Диаметр, мм":"Длина, мм")+'<input data-k="a" inputmode="decimal" value="'+esc(h.a)+'"></label>'+
+ '<label class="cf">'+(h.shape==="circle"?"Диаметр, мм":c?"Размер, мм":"Длина, мм")+'<input data-k="a" inputmode="decimal" value="'+esc(h.a)+'"></label>'+
  (c?"":'<label class="cf">Ширина, мм<input data-k="b" inputmode="decimal" value="'+esc(h.b)+'"></label><label class="cf">Направление<select data-k="dir">'+opts([["across","Поперёк трубы"],["along","Вдоль трубы"]],h.dir)+'</select></label>')+
  '<label class="cf">Сторона<select data-k="side">'+opts(SIDES,h.side)+'</select></label>'+
  '<label class="cf">Сколько в ряд<input data-k="n" inputmode="numeric" value="'+esc(h.n)+'"></label>'+
  '<label class="cf chk"><input type="checkbox" data-k="thru"'+(h.thru?" checked":"")+'>Насквозь</label></div>';}).join(""):'<div class="hnone">Вырезов нет — трубу только режем в размер.</div>';}
-function renderDxf(){var f=tb.dxf;$("tDxf").innerHTML=f?'<div class="tdf"><div class="thumb sthumb">'+svgOf(f)+'</div><div class="sinfo"><b>'+esc(f.name)+'</b><span>'+fmt(f.w,1)+' × '+fmt(f.h,1)+' мм · '+fmt(f.mm/1000,3)+' м реза · '+f.pierces+' '+plural(f.pierces,["врезка","врезки","врезок"])+' на 1 деталь</span>'+(f.warn?'<span class="warn">'+esc(f.warn)+'</span>':'')+'</div><button class="x" type="button" id="tDxfDel" aria-label="Убрать развёртку">×</button></div>':"";
- if(f)$("tDxfDel").onclick=function(){tb.dxf=null;renderDxf();tubeUpdate();};}
+function renderDxf(){var f=tb.dxf;$("tDxf").innerHTML=f?'<div class="tdf"><div class="thumb sthumb">'+svgOf(f)+'</div><div class="sinfo"><b>'+esc(f.name)+'</b><span>'+fmt(f.w,1)+' × '+fmt(f.h,1)+' мм · '+fmt(f.mm/1000,3)+' м реза · '+f.pierces+' '+plural(f.pierces,["врезка","врезки","врезок"])+' на 1 деталь</span>'+(f.warn?'<span class="warn">'+esc(f.warn)+'</span>':'')+'<label class="cf chk" style="height:auto;margin-top:6px"><input type="checkbox" id="tDxfThru"'+(tb.dxfThru?" checked":"")+'>Насквозь — то же и в противоположной стенке</label></div><button class="x" type="button" id="tDxfDel" aria-label="Убрать развёртку">×</button></div>':"";
+ if(f){$("tDxfDel").onclick=function(){tb.dxf=null;renderDxf();tubeUpdate();};$("tDxfThru").onchange=function(){tb.dxfThru=this.checked;tubeUpdate();};}}
 function tubeUpdate(){if(!tb.ready)return;renderTubeMetals();var c=tubeCalc(),t=c.t,m=METALS[tb.m];
  $("tErr").textContent=t.err;$("tMetalRow").hidden=tb.own;
  $("tDesc").textContent=(t.err?(tb.shape==="round"?"Круглая труба":tb.shape==="square"?"Квадратная труба":"Прямоугольная труба"):tubeName(t))+" · "+m.name+" · "+(tb.own?"своя труба":"труба исполнителя");
@@ -1233,7 +1258,7 @@ function tubeUpdate(){if(!tb.ready)return;renderTubeMetals();var c=tubeCalc(),t=
 function tubeText(){var c=tubeCalc(),t=c.t;if(t.err)return"";var m=METALS[tb.m],L=["Смета на резку труб — Метраж",tubeName(t)+", "+m.name+" ("+(tb.own?"своя труба":"труба исполнителя")+")",
   "Детали: "+t.Q+" шт по "+fmt(t.L,0)+" мм, торцы "+fmt(t.g1)+"° и "+fmt(t.g2)+"°"];
  tb.holes.forEach(function(h){var n=Math.floor(num(h.n));if(n)L.push("• "+n+" × "+hName(h)+", "+SIDES[SIDX[h.side]][1].toLowerCase()+(h.thru?", насквозь":"")+" — в каждой детали");});
- if(tb.dxf)L.push("• Развёртка «"+tb.dxf.name+"»: "+fmt(tb.dxf.mm/1000,3)+" м реза, "+tb.dxf.pierces+" врез. на деталь");
+ if(tb.dxf)L.push("• Развёртка «"+tb.dxf.name+"»: "+fmt(tb.dxf.mm/1000,3)+" м реза, "+tb.dxf.pierces+" врез. на деталь"+(tb.dxfThru?", насквозь (×2)":""));
  L.push("Резка: "+fmt(c.lenM,3)+" м × "+fmt(Math.round(c.rate*100)/100)+" ₽ = "+rub(c.cut),"Врезки: "+c.pierces+" × "+fmt(Math.round(c.pc*100)/100)+" ₽ = "+rub(c.pcost),
   "ИТОГО: "+fmt(Math.round(c.total),0)+" ₽"+(tb.own?"":" + труба (по запросу)"),"Трубы нужно ≈ "+fmt(c.needM,2)+" м, вес деталей ≈ "+fmt(c.kg,1)+" кг","","Расчёт ориентировочный, окончательную цену подтверждает специалист.");return L.join("\n");}
 function setTubeShape(v){tb.shape=v;[].forEach.call(document.querySelectorAll("[data-tshape]"),function(b){var on=b.dataset.tshape===v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
